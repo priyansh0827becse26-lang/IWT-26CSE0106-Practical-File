@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Practical File for Introduction to Web Technologies (26CSE0106) by Priyansh - Chitkara University">
+  <title>IWT Practical File (26CSE0106) | Priyansh</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      margin: 0;
+      background: #f0f9ff;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.75rem; }
+    header p { margin: 2px 0; font-size: 0.95rem; color: #e0f2fe; }
+    .container {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 18px;
+    }
+    .meta-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 5px solid #0284c7;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px 20px;
+      font-size: 0.92rem;
+    }
+    .meta-card strong { color: #0369a1; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .exp-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .exp-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.15);
+      border-color: #38bdf8;
+    }
+    .exp-num {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .exp-aim {
+      font-size: 0.9rem;
+      color: #334155;
+      margin: 0 0 14px;
+      flex-grow: 1;
+    }
+    .exp-link {
+      display: inline-block;
+      text-align: center;
+      background: #0284c7;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 8px 12px;
+      border-radius: 5px;
+      transition: background 0.2s ease;
+    }
+    .exp-link:hover { background: #0369a1; }
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 28px;
+      font-size: 0.85rem;
+      color: #475569;
+      border-top: 1px solid #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Introduction to Web Technologies (26CSE0106)</h1>
+    <p>Complete Practical File &mdash; Experiments 01 to 24</p>
+  </header>
+
+  <main class="container">
+    <section class="meta-card" aria-label="Student and Course Details">
+      <div><strong>Student:</strong> Priyansh</div>
+      <div><strong>Roll No.:</strong> 2610990827</div>
+      <div><strong>Group:</strong> G-13 | B.E. CSE (1st Semester)</div>
+      <div><strong>University:</strong> Chitkara University, Rajpura Campus, Punjab</div>
+      <div><strong>Course:</strong> Introduction to Web Technologies (26CSE0106)</div>
+      <div><strong>Faculty:</strong> Dr. Aman Kumar</div>
+    </section>
+
+    <section class="grid" aria-label="Experiments Index">
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 01</span>
+          <p class="exp-aim">Explain Client-Server Architecture and observe HTTP Requests and Responses using Browser Developer Tools.</p>
+        </div>
+        <a class="exp-link" href="./Experiment-01/index.html">Open Experiment 01 &rarr;</a>
+      </article>
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 02</span>
+          <p class="exp-aim">Create a basic HTML5 webpage for a personal profile demonstrating document structure, headings, paragraphs, text formatting, comments, and hyperlinks.</p>
+        </div>
+        <a class="exp-link" href="./Experiment-02/index.html">Open Experiment 02 &rarr;</a>
+      </article>
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 03</span>
+          <p class="exp-aim">Build a department webpage using semantic HTML5 elements such as &lt;header&gt;, &lt;nav&gt;, &lt;section&gt;, &lt;article&gt;, &lt;aside&gt;, and &lt;footer&gt;.</p>
+        </div>
+        <a class="exp-link" href="./Experiment-03/index.html">Open Experiment 03 &rarr;</a>
+      </article>
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 04</span>
+          <p class="exp-aim">Develop a course information webpage using ordered and unordered lists, nested lists, tables, hyperlinks, and navigation links.</p>
+        </div>
+        <a class="exp-link" href="./Experiment-04/index.html">Open Experiment 04 &rarr;</a>
+      </article>
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 05</span>
+          <p class="exp-aim">Create a college event webpage incorporating images, audio, and video using appropriate HTML5 elements and attributes.</p>
+        </div>
+        <a class="exp-link" href="./Experiment-05/index.html">Open Experiment 05 &rarr;</a>
+      </article>
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 06</span>
+          <p class="exp-aim">Create an HTML5 online student registration form using text fields, password fields, radio buttons, checkboxes, dropdown lists, text areas, and buttons.</p>
+        </div>
+        <a class="exp-link" href="./Experiment-06/index.html">Open Experiment 06 &rarr;</a>
+      </article>
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 07</span>
+          <p class="exp-aim">Enhance the student registration form by implementing HTML5 validation using required, pattern, min, max, minlength, maxlength, email, and other attributes.</p>
+        </div>
+        <a class="exp-link" href="./Experiment-07/index.html">Open Experiment 07 &rarr;</a>
+      </article>
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 08</span>
+          <p class="exp-aim">Prepare an online college course webpage using suitable meta tags, favicon, page title, semantic elements, headings, and basic SEO practices.</p>
+        </div>
+        <a class="exp-link" href="./Experiment-08/index.html">Open Experiment 08 &rarr;</a>
+      </article>
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 09</span>
+          <p class="exp-aim">Create a college/student portal webpage with a well-organized navigation menu, structured content sections, buttons, forms, and feedback messages.</p>
+        </div>
+        <a class="exp-link" href="./Experiment-09/index.html">Open Experiment 09 &rarr;</a>
+      </article>
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 10</span>
+          <p class="exp-aim">Improve the college/student webpage with semantic HTML, meaningful labels, alt text, accessible form controls, keyboard navigation, and ARIA features.</p>
+        </div>
+        <a class="exp-link" href="./Experiment-10/index.html">Open Experiment 10 &rarr;</a>
+      </article>
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 11</span>
+          <p class="exp-aim">Create a webpage and style it using inline, internal, and external CSS, demonstrating selectors, colors, units, typography, and text styling.</p>
+        </div>
+        <a class="exp-link" href="./Experiment-11/index.html">Open Experiment 11 &rarr;</a>
+      </article>
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 12</span>
+          <p class="exp-aim">Create a student profile webpage demonstrating element, class, ID, attribute, and combined selectors along with CSS specificity and inheritance.</p>
+        </div>
+        <a class="exp-link" href="./Experiment-12/index.html">Open Experiment 12 &rarr;</a>
+      </article>
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 13</span>
+          <p class="exp-aim">Design a product/service card layout using margins, padding, borders, backgrounds, width, height, and the CSS box-sizing property.</p>
+        </div>
+        <a class="exp-link" href="./Experiment-13/index.html">Open Experiment 13 &rarr;</a>
+      </article>
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 14</span>
+          <p class="exp-aim">Develop a responsive food menu or product catalogue using CSS Flexbox for alignment, spacing, direction, wrapping, and sizing.</p>
+        </div>
+        <a class="exp-link" href="./Experiment-14/index.html">Open Experiment 14 &rarr;</a>
+      </article>
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 15</span>
+          <p class="exp-aim">Create a responsive news portal webpage that adapts across mobile, tablet, and desktop using viewport units, relative units, breakpoints, and media queries.</p>
+        </div>
+        <a class="exp-link" href="./Experiment-15/index.html">Open Experiment 15 &rarr;</a>
+      </article>
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 16</span>
+          <p class="exp-aim">Develop a webpage using CSS pseudo-classes (:hover, :focus, :nth-child) and pseudo-elements (::before, ::after, ::first-letter).</p>
+        </div>
+        <a class="exp-link" href="./Experiment-16/index.html">Open Experiment 16 &rarr;</a>
+      </article>
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 17</span>
+          <p class="exp-aim">Develop a website applying CSS transforms (scale, rotate, translate), transitions, and @keyframes animations to UI elements.</p>
+        </div>
+        <a class="exp-link" href="./Experiment-17/index.html">Open Experiment 17 &rarr;</a>
+      </article>
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 18</span>
+          <p class="exp-aim">Develop a responsive Web Page Layout using the Bootstrap 5 12-column Grid System and Utility Classes.</p>
+        </div>
+        <a class="exp-link" href="./Experiment-18/index.html">Open Experiment 18 &rarr;</a>
+      </article>
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 19</span>
+          <p class="exp-aim">Build a student portal interface using Bootstrap Navbar, responsive navigation, forms, buttons, cards, and grid components.</p>
+        </div>
+        <a class="exp-link" href="./Experiment-19/index.html">Open Experiment 19 &rarr;</a>
+      </article>
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 20</span>
+          <p class="exp-aim">Identify and fix layout alignment bugs, broken hyperlinks, and HTML5/CSS3 syntax errors using Browser Developer Tools and W3C validation.</p>
+        </div>
+        <a class="exp-link" href="./Experiment-20/index.html">Open Experiment 20 &rarr;</a>
+      </article>
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 21</span>
+          <p class="exp-aim">Test a responsive college event webpage across browsers and screen sizes, resolve compatibility issues, and optimize images, CSS, and media.</p>
+        </div>
+        <a class="exp-link" href="./Experiment-21/index.html">Open Experiment 21 &rarr;</a>
+      </article>
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 22</span>
+          <p class="exp-aim">Deploy a tested and optimized static website on GitHub Pages by creating and configuring a public repository and uploading website files.</p>
+        </div>
+        <a class="exp-link" href="./Experiment-22/index.html">Open Experiment 22 &rarr;</a>
+      </article>
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 23</span>
+          <p class="exp-aim">Perform post-deployment website maintenance by updating content, fixing broken links, re-validating HTML5/CSS3, and verifying accessibility.</p>
+        </div>
+        <a class="exp-link" href="./Experiment-23/index.html">Open Experiment 23 &rarr;</a>
+      </article>
+      <article class="exp-card">
+        <div>
+          <span class="exp-num">Experiment 24</span>
+          <p class="exp-aim">Develop and deploy a complete responsive website ('Chitkara CSE Innovation &amp; Event Hub') integrating HTML5, CSS3, Bootstrap 5, and GitHub Pages.</p>
+        </div>
+        <a class="exp-link" href="./Experiment-24/index.html">Open Experiment 24 &rarr;</a>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Priyansh (2610990827) | Department of Computer Science &amp; Engineering, Chitkara University, Punjab
+  </footer>
+</body>
+</html>
