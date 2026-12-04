@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="theme-color" content="#0f766e">
   <title>CSS Pseudo-Classes &amp; Pseudo-Elements</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #f8fafc; margin: 28px; color: #1e293b; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8fafc; margin: 28px; color: #1e293b; }
     h1::before { content: "\2605 "; color: #eab308; }
     h1::after { content: " [CSS3 Demo]"; font-size: 14px; color: #64748b; }
-    .lead::first-letter { font-size: 28px; font-weight: bold; color: #b91c1c; }
+    .lead::first-letter { font-size: 28px; font-weight: bold; color: #0f766e; }
     .badge-new::after {
       content: "NEW";
       background: #dc2626;
@@ -20,7 +21,7 @@
     table { width: 100%; border-collapse: collapse; margin-top: 14px; background: #fff; }
     th, td { border: 1px solid #cbd5e1; padding: 9px 12px; text-align: left; }
     tr:nth-child(even) { background-color: #f1f5f9; }
-    tr:hover, tr:focus { background-color: #dbeafe; outline: 2px solid #2563eb; }
+    tr:hover, tr:focus { background-color: #d1fae5; outline: 2px solid #0d9488; }
   </style>
 </head>
 <body>

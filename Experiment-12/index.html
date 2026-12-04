@@ -2,18 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="theme-color" content="#0f766e">
   <title>CSS Selectors, Specificity &amp; Inheritance</title>
   <style>
     /* Inheritance from body */
-    body { font-family: Arial, sans-serif; color: #1e293b; background: #f1f5f9; margin: 24px; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #1e293b; background: #f1f5f9; margin: 24px; }
     /* Element selector (Specificity: 0,0,1) */
     p { color: #475569; margin: 6px 0; }
     /* Class selector (Specificity: 0,1,0) */
-    .highlight-role { color: #0369a1; font-weight: bold; }
+    .highlight-role { color: #115e59; font-weight: bold; }
     /* ID selector (Specificity: 1,0,0) - overrides class & element */
-    #student-banner { background: #1e293b; color: #ffffff; padding: 16px; border-radius: 6px; }
+    #student-banner { background: #1e293b; color: #ffffff; padding: 16px; border-radius: 10px; }
     /* Attribute selector */
-    a[target="_blank"] { color: #b91c1c; font-weight: bold; text-decoration: none; }
+    a[target="_blank"] { color: #0f766e; font-weight: bold; text-decoration: none; }
     /* Combined descendant & child selectors */
     .profile-card > h3 { border-bottom: 2px solid #cbd5e1; padding-bottom: 4px; }
     .profile-card ul li { margin-bottom: 5px; }
@@ -22,7 +23,7 @@
 <body>
   <div id="student-banner">
     <h1 style="margin:0; font-size:22px;">Student Academic Profile - CSE Batch 2026</h1>
-    <p class="highlight-role" style="color:#38bdf8;">B.E. Computer Science &amp; Engineering | Chitkara University</p>
+    <p class="highlight-role" style="color:#2dd4bf;">B.E. Computer Science &amp; Engineering | Chitkara University</p>
   </div>
   <div class="profile-card" style="background:#fff; padding:18px; margin-top:16px; border:1px solid #cbd5e1;">
     <h3>Academic &amp; Technical Skills (Combined &amp; Inherited Styles)</h3>

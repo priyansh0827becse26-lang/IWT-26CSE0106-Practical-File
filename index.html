@@ -3,107 +3,212 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f766e">
   <meta name="description" content="Practical File for Introduction to Web Technologies (26CSE0106) by Priyansh - Chitkara University">
   <title>IWT Practical File (26CSE0106) | Priyansh</title>
   <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --border: #1f2937;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #14b8a6;
+      --accent-dark: #0f766e;
+      --amber: #f59e0b;
+      --badge-bg: rgba(20, 184, 166, 0.14);
+      --badge-text: #5eead4;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+    body.light {
+      --bg: #f0fdfa;
+      --surface: #ffffff;
+      --surface-alt: #ccfbf1;
+      --border: #99f6e4;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --amber: #d97706;
+      --badge-bg: #ccfbf1;
+      --badge-text: #0f766e;
+      --shadow: 0 8px 20px rgba(15, 118, 110, 0.12);
+    }
     * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       margin: 0;
-      background: #f0f9ff;
-      color: #0f172a;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
     }
     header {
-      background: linear-gradient(135deg, #0284c7, #0369a1);
+      background: linear-gradient(135deg, #042f2e 0%, #0f766e 55%, #115e59 100%);
       color: #ffffff;
-      padding: 28px 20px;
-      text-align: center;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      padding: 32px 20px 26px;
+      border-bottom: 3px solid var(--amber);
     }
-    header h1 { margin: 0 0 6px; font-size: 1.75rem; }
-    header p { margin: 2px 0; font-size: 0.95rem; color: #e0f2fe; }
-    .container {
-      max-width: 1120px;
-      margin: 24px auto;
-      padding: 0 18px;
+    .header-inner {
+      max-width: 1140px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
     }
+    header h1 { margin: 0 0 4px; font-size: 1.8rem; letter-spacing: -0.3px; }
+    header p { margin: 0; font-size: 0.95rem; color: #ccfbf1; }
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .theme-btn:hover { background: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
+    .container { max-width: 1140px; margin: 24px auto; padding: 0 18px; }
     .meta-card {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-left: 5px solid #0284c7;
-      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
       padding: 16px 20px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 10px 20px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow);
     }
-    .meta-card strong { color: #0369a1; }
+    .meta-card strong { color: var(--accent); }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .search-box {
+      flex: 1 1 260px;
+      max-width: 360px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--accent); }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--accent-dark);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .count-bar {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 16px;
     }
     .exp-card {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: var(--shadow);
+      transition: transform 0.22s ease, border-color 0.22s ease;
     }
     .exp-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.15);
-      border-color: #38bdf8;
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
     }
     .exp-num {
-      display: inline-block;
-      background: #e0f2fe;
-      color: #0369a1;
+      background: var(--badge-bg);
+      color: var(--badge-text);
       font-weight: 700;
-      font-size: 0.8rem;
-      padding: 3px 9px;
+      font-size: 0.78rem;
+      padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 8px;
+    }
+    .exp-cat {
+      font-size: 0.74rem;
+      color: var(--amber);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
     .exp-aim {
       font-size: 0.9rem;
-      color: #334155;
-      margin: 0 0 14px;
+      color: var(--muted);
+      margin: 0 0 16px;
       flex-grow: 1;
     }
     .exp-link {
       display: inline-block;
       text-align: center;
-      background: #0284c7;
+      background: linear-gradient(90deg, var(--accent-dark), var(--accent));
       color: #ffffff;
       text-decoration: none;
       font-weight: 600;
       font-size: 0.88rem;
-      padding: 8px 12px;
-      border-radius: 5px;
-      transition: background 0.2s ease;
+      padding: 9px 14px;
+      border-radius: 7px;
+      transition: opacity 0.2s ease, transform 0.15s ease;
     }
-    .exp-link:hover { background: #0369a1; }
+    .exp-link:hover { opacity: 0.92; transform: scale(1.01); }
     footer {
       text-align: center;
-      padding: 20px;
-      margin-top: 28px;
+      padding: 22px;
+      margin-top: 32px;
       font-size: 0.85rem;
-      color: #475569;
-      border-top: 1px solid #cbd5e1;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Introduction to Web Technologies (26CSE0106)</h1>
-    <p>Complete Practical File &mdash; Experiments 01 to 24</p>
+    <div class="header-inner">
+      <div>
+        <h1>Introduction to Web Technologies (26CSE0106)</h1>
+        <p>Interactive Practical File Hub &mdash; Experiments 01 to 24</p>
+      </div>
+      <button id="themeToggle" class="theme-btn" type="button">Switch to Light Mode</button>
+    </div>
   </header>
 
   <main class="container">
@@ -116,174 +221,187 @@
       <div><strong>Faculty:</strong> Dr. Aman Kumar</div>
     </section>
 
-    <section class="grid" aria-label="Experiments Index">
-      <article class="exp-card">
+    <div class="controls">
+      <input id="searchInput" class="search-box" type="search" placeholder="Search experiments by keyword or number..." aria-label="Search experiments">
+      <div class="filters" role="group" aria-label="Filter by topic">
+        <button class="filter-btn active" data-cat="all" type="button">All (24)</button>
+        <button class="filter-btn" data-cat="html" type="button">HTML5 &amp; Semantics</button>
+        <button class="filter-btn" data-cat="forms" type="button">Forms, SEO &amp; A11y</button>
+        <button class="filter-btn" data-cat="css" type="button">CSS3 &amp; Flexbox</button>
+        <button class="filter-btn" data-cat="bootstrap" type="button">Bootstrap &amp; Deploy</button>
+      </div>
+    </div>
+
+    <div id="countBar" class="count-bar">Showing 24 of 24 experiments</div>
+
+    <section id="expGrid" class="grid" aria-label="Experiments Index">
+      <article class="exp-card" data-cat="html">
         <div>
-          <span class="exp-num">Experiment 01</span>
+          <div class="card-top"><span class="exp-num">Experiment 01</span><span class="exp-cat">HTML5 &amp; HTTP</span></div>
           <p class="exp-aim">Explain Client-Server Architecture and observe HTTP Requests and Responses using Browser Developer Tools.</p>
         </div>
-        <a class="exp-link" href="./Experiment-01/index.html">Open Experiment 01 &rarr;</a>
+        <a class="exp-link" href="./Experiment-01/index.html">Launch Experiment 01 &rarr;</a>
       </article>
-      <article class="exp-card">
+      <article class="exp-card" data-cat="html">
         <div>
-          <span class="exp-num">Experiment 02</span>
+          <div class="card-top"><span class="exp-num">Experiment 02</span><span class="exp-cat">HTML5 &amp; HTTP</span></div>
           <p class="exp-aim">Create a basic HTML5 webpage for a personal profile demonstrating document structure, headings, paragraphs, text formatting, comments, and hyperlinks.</p>
         </div>
-        <a class="exp-link" href="./Experiment-02/index.html">Open Experiment 02 &rarr;</a>
+        <a class="exp-link" href="./Experiment-02/index.html">Launch Experiment 02 &rarr;</a>
       </article>
-      <article class="exp-card">
+      <article class="exp-card" data-cat="html">
         <div>
-          <span class="exp-num">Experiment 03</span>
+          <div class="card-top"><span class="exp-num">Experiment 03</span><span class="exp-cat">HTML5 &amp; HTTP</span></div>
           <p class="exp-aim">Build a department webpage using semantic HTML5 elements such as &lt;header&gt;, &lt;nav&gt;, &lt;section&gt;, &lt;article&gt;, &lt;aside&gt;, and &lt;footer&gt;.</p>
         </div>
-        <a class="exp-link" href="./Experiment-03/index.html">Open Experiment 03 &rarr;</a>
+        <a class="exp-link" href="./Experiment-03/index.html">Launch Experiment 03 &rarr;</a>
       </article>
-      <article class="exp-card">
+      <article class="exp-card" data-cat="html">
         <div>
-          <span class="exp-num">Experiment 04</span>
+          <div class="card-top"><span class="exp-num">Experiment 04</span><span class="exp-cat">HTML5 &amp; HTTP</span></div>
           <p class="exp-aim">Develop a course information webpage using ordered and unordered lists, nested lists, tables, hyperlinks, and navigation links.</p>
         </div>
-        <a class="exp-link" href="./Experiment-04/index.html">Open Experiment 04 &rarr;</a>
+        <a class="exp-link" href="./Experiment-04/index.html">Launch Experiment 04 &rarr;</a>
       </article>
-      <article class="exp-card">
+      <article class="exp-card" data-cat="html">
         <div>
-          <span class="exp-num">Experiment 05</span>
+          <div class="card-top"><span class="exp-num">Experiment 05</span><span class="exp-cat">HTML5 &amp; HTTP</span></div>
           <p class="exp-aim">Create a college event webpage incorporating images, audio, and video using appropriate HTML5 elements and attributes.</p>
         </div>
-        <a class="exp-link" href="./Experiment-05/index.html">Open Experiment 05 &rarr;</a>
+        <a class="exp-link" href="./Experiment-05/index.html">Launch Experiment 05 &rarr;</a>
       </article>
-      <article class="exp-card">
+      <article class="exp-card" data-cat="forms">
         <div>
-          <span class="exp-num">Experiment 06</span>
+          <div class="card-top"><span class="exp-num">Experiment 06</span><span class="exp-cat">Forms, SEO &amp; A11y</span></div>
           <p class="exp-aim">Create an HTML5 online student registration form using text fields, password fields, radio buttons, checkboxes, dropdown lists, text areas, and buttons.</p>
         </div>
-        <a class="exp-link" href="./Experiment-06/index.html">Open Experiment 06 &rarr;</a>
+        <a class="exp-link" href="./Experiment-06/index.html">Launch Experiment 06 &rarr;</a>
       </article>
-      <article class="exp-card">
+      <article class="exp-card" data-cat="forms">
         <div>
-          <span class="exp-num">Experiment 07</span>
+          <div class="card-top"><span class="exp-num">Experiment 07</span><span class="exp-cat">Forms, SEO &amp; A11y</span></div>
           <p class="exp-aim">Enhance the student registration form by implementing HTML5 validation using required, pattern, min, max, minlength, maxlength, email, and other attributes.</p>
         </div>
-        <a class="exp-link" href="./Experiment-07/index.html">Open Experiment 07 &rarr;</a>
+        <a class="exp-link" href="./Experiment-07/index.html">Launch Experiment 07 &rarr;</a>
       </article>
-      <article class="exp-card">
+      <article class="exp-card" data-cat="forms">
         <div>
-          <span class="exp-num">Experiment 08</span>
+          <div class="card-top"><span class="exp-num">Experiment 08</span><span class="exp-cat">Forms, SEO &amp; A11y</span></div>
           <p class="exp-aim">Prepare an online college course webpage using suitable meta tags, favicon, page title, semantic elements, headings, and basic SEO practices.</p>
         </div>
-        <a class="exp-link" href="./Experiment-08/index.html">Open Experiment 08 &rarr;</a>
+        <a class="exp-link" href="./Experiment-08/index.html">Launch Experiment 08 &rarr;</a>
       </article>
-      <article class="exp-card">
+      <article class="exp-card" data-cat="forms">
         <div>
-          <span class="exp-num">Experiment 09</span>
+          <div class="card-top"><span class="exp-num">Experiment 09</span><span class="exp-cat">Forms, SEO &amp; A11y</span></div>
           <p class="exp-aim">Create a college/student portal webpage with a well-organized navigation menu, structured content sections, buttons, forms, and feedback messages.</p>
         </div>
-        <a class="exp-link" href="./Experiment-09/index.html">Open Experiment 09 &rarr;</a>
+        <a class="exp-link" href="./Experiment-09/index.html">Launch Experiment 09 &rarr;</a>
       </article>
-      <article class="exp-card">
+      <article class="exp-card" data-cat="forms">
         <div>
-          <span class="exp-num">Experiment 10</span>
+          <div class="card-top"><span class="exp-num">Experiment 10</span><span class="exp-cat">Forms, SEO &amp; A11y</span></div>
           <p class="exp-aim">Improve the college/student webpage with semantic HTML, meaningful labels, alt text, accessible form controls, keyboard navigation, and ARIA features.</p>
         </div>
-        <a class="exp-link" href="./Experiment-10/index.html">Open Experiment 10 &rarr;</a>
+        <a class="exp-link" href="./Experiment-10/index.html">Launch Experiment 10 &rarr;</a>
       </article>
-      <article class="exp-card">
+      <article class="exp-card" data-cat="css">
         <div>
-          <span class="exp-num">Experiment 11</span>
+          <div class="card-top"><span class="exp-num">Experiment 11</span><span class="exp-cat">CSS3 &amp; Flexbox</span></div>
           <p class="exp-aim">Create a webpage and style it using inline, internal, and external CSS, demonstrating selectors, colors, units, typography, and text styling.</p>
         </div>
-        <a class="exp-link" href="./Experiment-11/index.html">Open Experiment 11 &rarr;</a>
+        <a class="exp-link" href="./Experiment-11/index.html">Launch Experiment 11 &rarr;</a>
       </article>
-      <article class="exp-card">
+      <article class="exp-card" data-cat="css">
         <div>
-          <span class="exp-num">Experiment 12</span>
+          <div class="card-top"><span class="exp-num">Experiment 12</span><span class="exp-cat">CSS3 &amp; Flexbox</span></div>
           <p class="exp-aim">Create a student profile webpage demonstrating element, class, ID, attribute, and combined selectors along with CSS specificity and inheritance.</p>
         </div>
-        <a class="exp-link" href="./Experiment-12/index.html">Open Experiment 12 &rarr;</a>
+        <a class="exp-link" href="./Experiment-12/index.html">Launch Experiment 12 &rarr;</a>
       </article>
-      <article class="exp-card">
+      <article class="exp-card" data-cat="css">
         <div>
-          <span class="exp-num">Experiment 13</span>
+          <div class="card-top"><span class="exp-num">Experiment 13</span><span class="exp-cat">CSS3 &amp; Flexbox</span></div>
           <p class="exp-aim">Design a product/service card layout using margins, padding, borders, backgrounds, width, height, and the CSS box-sizing property.</p>
         </div>
-        <a class="exp-link" href="./Experiment-13/index.html">Open Experiment 13 &rarr;</a>
+        <a class="exp-link" href="./Experiment-13/index.html">Launch Experiment 13 &rarr;</a>
       </article>
-      <article class="exp-card">
+      <article class="exp-card" data-cat="css">
         <div>
-          <span class="exp-num">Experiment 14</span>
+          <div class="card-top"><span class="exp-num">Experiment 14</span><span class="exp-cat">CSS3 &amp; Flexbox</span></div>
           <p class="exp-aim">Develop a responsive food menu or product catalogue using CSS Flexbox for alignment, spacing, direction, wrapping, and sizing.</p>
         </div>
-        <a class="exp-link" href="./Experiment-14/index.html">Open Experiment 14 &rarr;</a>
+        <a class="exp-link" href="./Experiment-14/index.html">Launch Experiment 14 &rarr;</a>
       </article>
-      <article class="exp-card">
+      <article class="exp-card" data-cat="css">
         <div>
-          <span class="exp-num">Experiment 15</span>
+          <div class="card-top"><span class="exp-num">Experiment 15</span><span class="exp-cat">CSS3 &amp; Flexbox</span></div>
           <p class="exp-aim">Create a responsive news portal webpage that adapts across mobile, tablet, and desktop using viewport units, relative units, breakpoints, and media queries.</p>
         </div>
-        <a class="exp-link" href="./Experiment-15/index.html">Open Experiment 15 &rarr;</a>
+        <a class="exp-link" href="./Experiment-15/index.html">Launch Experiment 15 &rarr;</a>
       </article>
-      <article class="exp-card">
+      <article class="exp-card" data-cat="css">
         <div>
-          <span class="exp-num">Experiment 16</span>
+          <div class="card-top"><span class="exp-num">Experiment 16</span><span class="exp-cat">CSS3 &amp; Flexbox</span></div>
           <p class="exp-aim">Develop a webpage using CSS pseudo-classes (:hover, :focus, :nth-child) and pseudo-elements (::before, ::after, ::first-letter).</p>
         </div>
-        <a class="exp-link" href="./Experiment-16/index.html">Open Experiment 16 &rarr;</a>
+        <a class="exp-link" href="./Experiment-16/index.html">Launch Experiment 16 &rarr;</a>
       </article>
-      <article class="exp-card">
+      <article class="exp-card" data-cat="css">
         <div>
-          <span class="exp-num">Experiment 17</span>
+          <div class="card-top"><span class="exp-num">Experiment 17</span><span class="exp-cat">CSS3 &amp; Flexbox</span></div>
           <p class="exp-aim">Develop a website applying CSS transforms (scale, rotate, translate), transitions, and @keyframes animations to UI elements.</p>
         </div>
-        <a class="exp-link" href="./Experiment-17/index.html">Open Experiment 17 &rarr;</a>
+        <a class="exp-link" href="./Experiment-17/index.html">Launch Experiment 17 &rarr;</a>
       </article>
-      <article class="exp-card">
+      <article class="exp-card" data-cat="bootstrap">
         <div>
-          <span class="exp-num">Experiment 18</span>
+          <div class="card-top"><span class="exp-num">Experiment 18</span><span class="exp-cat">Bootstrap &amp; Deploy</span></div>
           <p class="exp-aim">Develop a responsive Web Page Layout using the Bootstrap 5 12-column Grid System and Utility Classes.</p>
         </div>
-        <a class="exp-link" href="./Experiment-18/index.html">Open Experiment 18 &rarr;</a>
+        <a class="exp-link" href="./Experiment-18/index.html">Launch Experiment 18 &rarr;</a>
       </article>
-      <article class="exp-card">
+      <article class="exp-card" data-cat="bootstrap">
         <div>
-          <span class="exp-num">Experiment 19</span>
+          <div class="card-top"><span class="exp-num">Experiment 19</span><span class="exp-cat">Bootstrap &amp; Deploy</span></div>
           <p class="exp-aim">Build a student portal interface using Bootstrap Navbar, responsive navigation, forms, buttons, cards, and grid components.</p>
         </div>
-        <a class="exp-link" href="./Experiment-19/index.html">Open Experiment 19 &rarr;</a>
+        <a class="exp-link" href="./Experiment-19/index.html">Launch Experiment 19 &rarr;</a>
       </article>
-      <article class="exp-card">
+      <article class="exp-card" data-cat="bootstrap">
         <div>
-          <span class="exp-num">Experiment 20</span>
+          <div class="card-top"><span class="exp-num">Experiment 20</span><span class="exp-cat">Bootstrap &amp; Deploy</span></div>
           <p class="exp-aim">Identify and fix layout alignment bugs, broken hyperlinks, and HTML5/CSS3 syntax errors using Browser Developer Tools and W3C validation.</p>
         </div>
-        <a class="exp-link" href="./Experiment-20/index.html">Open Experiment 20 &rarr;</a>
+        <a class="exp-link" href="./Experiment-20/index.html">Launch Experiment 20 &rarr;</a>
       </article>
-      <article class="exp-card">
+      <article class="exp-card" data-cat="bootstrap">
         <div>
-          <span class="exp-num">Experiment 21</span>
+          <div class="card-top"><span class="exp-num">Experiment 21</span><span class="exp-cat">Bootstrap &amp; Deploy</span></div>
           <p class="exp-aim">Test a responsive college event webpage across browsers and screen sizes, resolve compatibility issues, and optimize images, CSS, and media.</p>
         </div>
-        <a class="exp-link" href="./Experiment-21/index.html">Open Experiment 21 &rarr;</a>
+        <a class="exp-link" href="./Experiment-21/index.html">Launch Experiment 21 &rarr;</a>
       </article>
-      <article class="exp-card">
+      <article class="exp-card" data-cat="bootstrap">
         <div>
-          <span class="exp-num">Experiment 22</span>
+          <div class="card-top"><span class="exp-num">Experiment 22</span><span class="exp-cat">Bootstrap &amp; Deploy</span></div>
           <p class="exp-aim">Deploy a tested and optimized static website on GitHub Pages by creating and configuring a public repository and uploading website files.</p>
         </div>
-        <a class="exp-link" href="./Experiment-22/index.html">Open Experiment 22 &rarr;</a>
+        <a class="exp-link" href="./Experiment-22/index.html">Launch Experiment 22 &rarr;</a>
       </article>
-      <article class="exp-card">
+      <article class="exp-card" data-cat="bootstrap">
         <div>
-          <span class="exp-num">Experiment 23</span>
+          <div class="card-top"><span class="exp-num">Experiment 23</span><span class="exp-cat">Bootstrap &amp; Deploy</span></div>
           <p class="exp-aim">Perform post-deployment website maintenance by updating content, fixing broken links, re-validating HTML5/CSS3, and verifying accessibility.</p>
         </div>
-        <a class="exp-link" href="./Experiment-23/index.html">Open Experiment 23 &rarr;</a>
+        <a class="exp-link" href="./Experiment-23/index.html">Launch Experiment 23 &rarr;</a>
       </article>
-      <article class="exp-card">
+      <article class="exp-card" data-cat="bootstrap">
         <div>
-          <span class="exp-num">Experiment 24</span>
+          <div class="card-top"><span class="exp-num">Experiment 24</span><span class="exp-cat">Bootstrap &amp; Deploy</span></div>
           <p class="exp-aim">Develop and deploy a complete responsive website ('Chitkara CSE Innovation &amp; Event Hub') integrating HTML5, CSS3, Bootstrap 5, and GitHub Pages.</p>
         </div>
-        <a class="exp-link" href="./Experiment-24/index.html">Open Experiment 24 &rarr;</a>
+        <a class="exp-link" href="./Experiment-24/index.html">Launch Experiment 24 &rarr;</a>
       </article>
     </section>
   </main>
@@ -291,5 +409,46 @@
   <footer>
     &copy; 2026 Priyansh (2610990827) | Department of Computer Science &amp; Engineering, Chitkara University, Punjab
   </footer>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('themeToggle');
+      const searchInput = document.getElementById('searchInput');
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.exp-card');
+      const countBar = document.getElementById('countBar');
+      let activeCat = 'all';
+
+      toggleBtn.addEventListener('click', function () {
+        document.body.classList.toggle('light');
+        toggleBtn.textContent = document.body.classList.contains('light')
+          ? 'Switch to Dark Mode'
+          : 'Switch to Light Mode';
+      });
+
+      function updateView() {
+        const q = searchInput.value.trim().toLowerCase();
+        let shown = 0;
+        cards.forEach(function (card) {
+          const matchesCat = activeCat === 'all' || card.dataset.cat === activeCat;
+          const matchesText = card.textContent.toLowerCase().includes(q);
+          const visible = matchesCat && matchesText;
+          card.style.display = visible ? 'flex' : 'none';
+          if (visible) shown++;
+        });
+        countBar.textContent = 'Showing ' + shown + ' of ' + cards.length + ' experiments';
+      }
+
+      searchInput.addEventListener('input', updateView);
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          activeCat = btn.dataset.cat;
+          updateView();
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
