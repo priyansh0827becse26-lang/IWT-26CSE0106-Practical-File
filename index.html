@@ -3,686 +3,340 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#c2410c">
-  <meta name="description" content="Editorial Lab Notebook for Introduction to Web Technologies (26CSE0106) by Priyansh - Chitkara University">
-  <title>26CSE0106 Lab Notebook | Priyansh</title>
+  <meta name="description" content="Practical File for Introduction to Web Technologies (26CSE0106) by Priyansh - Chitkara University">
+  <title>IWT Practical File (26CSE0106) - Priyansh</title>
   <style>
-    :root {
-      --paper: #faf7f2;
-      --paper-dot: #dfd8cc;
-      --card: #ffffff;
-      --rail: #f3ede2;
-      --ink: #18181b;
-      --ink-soft: #57534e;
-      --line: #d6cfc2;
-      --line-strong: #18181b;
-      --terracotta: #c2410c;
-      --terracotta-soft: #ffedd5;
-      --forest: #15803d;
-      --forest-soft: #dcfce7;
-      --ochre: #b45309;
-      --ochre-soft: #fef3c7;
-      --indigo: #3730a3;
-      --indigo-soft: #e0e7ff;
+    * {
+      box-sizing: border-box;
     }
-    body.ink-mode {
-      --paper: #141312;
-      --paper-dot: #2b2825;
-      --card: #1e1c1a;
-      --rail: #191715;
-      --ink: #f5f2eb;
-      --ink-soft: #a8a29e;
-      --line: #332f2b;
-      --line-strong: #e7e5e4;
-      --terracotta: #ea580c;
-      --terracotta-soft: rgba(234, 88, 12, 0.18);
-      --forest: #22c55e;
-      --forest-soft: rgba(34, 197, 94, 0.16);
-      --ochre: #f59e0b;
-      --ochre-soft: rgba(245, 158, 11, 0.16);
-      --indigo: #818cf8;
-      --indigo-soft: rgba(129, 140, 248, 0.16);
-    }
-
-    * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
-      color: var(--ink);
-      background-color: var(--paper);
-      background-image: radial-gradient(var(--paper-dot) 1.15px, transparent 1.15px);
-      background-size: 20px 20px;
-      line-height: 1.55;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      padding: 24px 16px;
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6f8;
+      color: #222222;
+      line-height: 1.5;
     }
 
-    /* Asymmetric Split Workspace */
-    .workspace {
-      display: grid;
-      grid-template-columns: 310px 1fr;
-      min-height: 100vh;
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border: 1px solid #dcdcdc;
+      border-radius: 6px;
+      padding: 28px 32px;
     }
 
-    /* Left Sticky Sidebar Rail */
-    .sidebar {
-      background: var(--rail);
-      border-right: 2px solid var(--line-strong);
-      padding: 28px 22px;
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-    }
-
-    .brand-mark {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: 'Consolas', 'Courier New', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--terracotta);
-    }
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      background: var(--terracotta);
-      border-radius: 2px;
-      display: inline-block;
-    }
-    .sidebar h1 {
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 1.45rem;
-      line-height: 1.25;
-      margin: 8px 0 4px;
-      font-weight: 700;
-    }
-    .sidebar-sub {
-      font-size: 0.85rem;
-      color: var(--ink-soft);
-      margin: 0;
-    }
-
-    /* Dossier Box */
-    .dossier {
-      background: var(--card);
-      border: 1.5px solid var(--line-strong);
-      padding: 14px 15px;
-      box-shadow: 4px 4px 0 var(--line-strong);
-      font-size: 0.82rem;
-    }
-    .dossier-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 5px 0;
-      border-bottom: 1px dashed var(--line);
-    }
-    .dossier-row:last-child { border-bottom: none; }
-    .dossier-row span:first-child {
-      color: var(--ink-soft);
-      font-family: 'Consolas', monospace;
-      font-size: 0.76rem;
-      text-transform: uppercase;
-    }
-    .dossier-row strong {
-      text-align: right;
-      font-weight: 600;
-    }
-
-    /* Vertical Unit Navigation */
-    .nav-label {
-      font-family: 'Consolas', monospace;
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-      color: var(--ink-soft);
-      margin: 0 0 8px;
-    }
-    .unit-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .unit-btn {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: 1.5px solid transparent;
-      padding: 8px 11px;
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--ink);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .unit-btn:hover {
-      background: var(--card);
-      border-color: var(--line);
-    }
-    .unit-btn.active {
-      background: var(--ink);
-      color: var(--paper);
-      border-color: var(--ink);
-    }
-    .unit-count {
-      font-family: 'Consolas', monospace;
-      font-size: 0.75rem;
-      opacity: 0.85;
-    }
-
-    /* Sidebar Controls */
-    .sidebar-controls {
-      margin-top: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-    }
-    .mode-toggle {
-      width: 100%;
-      padding: 9px 12px;
-      background: var(--card);
-      color: var(--ink);
-      border: 1.5px solid var(--line-strong);
-      font-family: 'Consolas', monospace;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .mode-toggle:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 3px 3px 0 var(--line-strong);
-    }
-
-    /* Main Content Canvas */
-    .main-canvas {
-      padding: 28px 34px 42px;
-      max-width: 1120px;
-      width: 100%;
-    }
-
-    /* Top Utility Bar */
-    .utility-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 22px;
+    header {
+      text-align: center;
+      border-bottom: 2px solid #2563eb;
       padding-bottom: 16px;
-      border-bottom: 2px solid var(--line-strong);
-    }
-    .search-wrap {
-      position: relative;
-      flex: 1 1 280px;
-      max-width: 440px;
-    }
-    .search-input {
-      width: 100%;
-      padding: 10px 14px;
-      background: var(--card);
-      color: var(--ink);
-      border: 1.5px solid var(--line-strong);
-      font-family: inherit;
-      font-size: 0.92rem;
-      outline: none;
-    }
-    .search-input:focus {
-      box-shadow: 4px 4px 0 var(--terracotta);
-      border-color: var(--terracotta);
-    }
-    .utility-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .view-switch {
-      display: inline-flex;
-      border: 1.5px solid var(--line-strong);
-      background: var(--card);
-    }
-    .view-btn {
-      border: none;
-      background: transparent;
-      color: var(--ink-soft);
-      padding: 7px 13px;
-      font-family: 'Consolas', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-transform: uppercase;
-    }
-    .view-btn.active {
-      background: var(--terracotta);
-      color: #ffffff;
-    }
-    .status-pill {
-      font-family: 'Consolas', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 7px 12px;
-      background: var(--forest-soft);
-      color: var(--forest);
-      border: 1.5px solid var(--forest);
+      margin-bottom: 24px;
     }
 
-    /* Featured Spotlight Banner */
-    .spotlight {
-      background: var(--card);
-      border: 2px solid var(--line-strong);
-      box-shadow: 6px 6px 0 var(--terracotta);
-      padding: 20px 24px;
-      margin-bottom: 26px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      color: #1e293b;
     }
-    .spotlight-tag {
-      font-family: 'Consolas', monospace;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--terracotta);
-      margin-bottom: 4px;
-      display: block;
-    }
-    .spotlight h2 {
-      font-family: Georgia, serif;
-      font-size: 1.25rem;
-      margin: 0 0 4px;
-    }
-    .spotlight p {
+
+    header p {
       margin: 0;
-      font-size: 0.88rem;
-      color: var(--ink-soft);
-      max-width: 640px;
-    }
-    .spotlight-cta {
-      display: inline-block;
-      background: var(--terracotta);
-      color: #ffffff;
-      text-decoration: none;
-      font-family: 'Consolas', monospace;
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 11px 18px;
-      border: 1.5px solid var(--line-strong);
-      box-shadow: 3px 3px 0 var(--line-strong);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-      white-space: nowrap;
-    }
-    .spotlight-cta:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 5px 5px 0 var(--line-strong);
+      color: #555555;
+      font-size: 0.98rem;
     }
 
-    /* Bento Editorial Cards Grid */
-    .bento-grid {
+    .student-info {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+    }
+
+    .student-info h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: #1e293b;
+    }
+
+    .info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 18px;
-    }
-    .lab-card {
-      background: var(--card);
-      border: 1.5px solid var(--line-strong);
-      padding: 18px 18px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .lab-card:hover {
-      transform: translate(-3px, -3px);
-      box-shadow: 5px 5px 0 var(--line-strong);
-    }
-    .lab-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--line);
-    }
-    .lab-index {
-      font-family: 'Consolas', monospace;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-    .lab-badge {
-      font-family: 'Consolas', monospace;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: 3px;
-    }
-    .cat-html { background: var(--terracotta-soft); color: var(--terracotta); }
-    .cat-forms { background: var(--ochre-soft); color: var(--ochre); }
-    .cat-css { background: var(--indigo-soft); color: var(--indigo); }
-    .cat-bootstrap { background: var(--forest-soft); color: var(--forest); }
-
-    .lab-aim {
-      font-family: Georgia, serif;
-      font-size: 0.93rem;
-      color: var(--ink);
-      margin: 0 0 16px;
-      flex-grow: 1;
-    }
-    .lab-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .lab-path {
-      font-family: 'Consolas', monospace;
-      font-size: 0.75rem;
-      color: var(--ink-soft);
-    }
-    .lab-open {
-      font-family: 'Consolas', monospace;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-decoration: none;
-      color: var(--terracotta);
-      padding: 5px 10px;
-      border: 1.5px solid var(--terracotta);
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .lab-open:hover {
-      background: var(--terracotta);
-      color: #ffffff;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px 20px;
+      font-size: 0.92rem;
     }
 
-    /* Syllabus Table View */
-    .table-wrap {
-      display: none;
-      background: var(--card);
-      border: 1.5px solid var(--line-strong);
-      box-shadow: 5px 5px 0 var(--line-strong);
+    .info-grid p {
+      margin: 0;
+    }
+
+    h2.section-title {
+      font-size: 1.15rem;
+      color: #1e293b;
+      margin: 0 0 12px;
+    }
+
+    .table-wrapper {
       overflow-x: auto;
     }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
+      font-size: 0.92rem;
     }
+
     th, td {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--line);
+      border: 1px solid #dddddd;
+      padding: 10px 12px;
       text-align: left;
       vertical-align: top;
     }
+
     th {
-      background: var(--rail);
-      font-family: 'Consolas', monospace;
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      border-bottom: 2px solid var(--line-strong);
+      background-color: #2563eb;
+      color: #ffffff;
+      font-weight: bold;
     }
+
+    tr:nth-child(even) td {
+      background-color: #f9fafb;
+    }
+
     tr:hover td {
-      background: var(--rail);
+      background-color: #eff6ff;
     }
 
-    .main-footer {
-      margin-top: 34px;
-      padding-top: 16px;
-      border-top: 1px dashed var(--line);
-      font-size: 0.82rem;
-      color: var(--ink-soft);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
+    .exp-num {
+      font-weight: bold;
+      white-space: nowrap;
+      text-align: center;
     }
 
-    @media (max-width: 920px) {
-      .workspace { grid-template-columns: 1fr; }
-      .sidebar {
-        position: static;
-        height: auto;
-        border-right: none;
-        border-bottom: 2px solid var(--line-strong);
+    .topic {
+      white-space: nowrap;
+      color: #475569;
+      font-size: 0.88rem;
+    }
+
+    .open-link {
+      display: inline-block;
+      padding: 5px 12px;
+      background-color: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .open-link:hover {
+      background-color: #1d4ed8;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 18px 14px;
       }
-      .main-canvas { padding: 22px 18px 34px; }
+
+      header h1 {
+        font-size: 1.35rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="workspace">
-    <!-- Left Sticky Sidebar -->
-    <aside class="sidebar" aria-label="Course Dossier and Unit Navigation">
-      <div>
-        <div class="brand-mark"><span class="brand-dot"></span> IWT LAB ARCHIVE &bull; 26CSE0106</div>
-        <h1>Introduction to Web Technologies</h1>
-        <p class="sidebar-sub">Complete 24-Experiment Practical Portfolio</p>
+  <div class="container">
+    <header>
+      <h1>Introduction to Web Technologies (26CSE0106)</h1>
+      <p>Practical File &mdash; List of Experiments (01 to 24)</p>
+    </header>
+
+    <section class="student-info">
+      <h2>Student Details</h2>
+      <div class="info-grid">
+        <p><strong>Name:</strong> Priyansh</p>
+        <p><strong>Roll No.:</strong> 2610990827</p>
+        <p><strong>Group &amp; Semester:</strong> G-13, 1st Semester (CSE)</p>
+        <p><strong>Faculty:</strong> Dr. Aman Kumar</p>
+        <p><strong>University:</strong> Chitkara University, Punjab</p>
       </div>
+    </section>
 
-      <section class="dossier" aria-label="Student Details">
-        <div class="dossier-row"><span>Student</span><strong>Priyansh</strong></div>
-        <div class="dossier-row"><span>Roll No.</span><strong>2610990827</strong></div>
-        <div class="dossier-row"><span>Group / Sem</span><strong>G-13 &bull; 1st Sem (CSE)</strong></div>
-        <div class="dossier-row"><span>Faculty</span><strong>Dr. Aman Kumar</strong></div>
-        <div class="dossier-row"><span>Campus</span><strong>Chitkara Univ., Punjab</strong></div>
-      </section>
+    <h2 class="section-title">Experiments Index</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Exp. No.</th>
+            <th>Topic</th>
+            <th>Aim / Objective</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="exp-num">01</td>
+            <td class="topic">HTML5 &amp; HTTP</td>
+            <td>Explain Client-Server Architecture and observe HTTP Requests and Responses using Browser Developer Tools.</td>
+            <td><a class="open-link" href="./Experiment-01/index.html">Open</a></td>
+          </tr>
+          <tr>
+            <td class="exp-num">02</td>
+            <td class="topic">HTML5 &amp; HTTP</td>
+            <td>Create a basic HTML5 webpage for a personal profile demonstrating document structure, headings, paragraphs, text formatting, comments, and hyperlinks.</td>
+            <td><a class="open-link" href="./Experiment-02/index.html">Open</a></td>
+          </tr>
+          <tr>
+            <td class="exp-num">03</td>
+            <td class="topic">HTML5 &amp; HTTP</td>
+            <td>Build a department webpage using semantic HTML5 elements such as &lt;header&gt;, &lt;nav&gt;, &lt;section&gt;, &lt;article&gt;, &lt;aside&gt;, and &lt;footer&gt;.</td>
+            <td><a class="open-link" href="./Experiment-03/index.html">Open</a></td>
+          </tr>
+          <tr>
+            <td class="exp-num">04</td>
+            <td class="topic">HTML5 &amp; HTTP</td>
+            <td>Develop a course information webpage using ordered and unordered lists, nested lists, tables, hyperlinks, and navigation links.</td>
+            <td><a class="open-link" href="./Experiment-04/index.html">Open</a></td>
+          </tr>
+          <tr>
+            <td class="exp-num">05</td>
+            <td class="topic">HTML5 &amp; HTTP</td>
+            <td>Create a college event webpage incorporating images, audio, and video using appropriate HTML5 elements and attributes.</td>
+            <td><a class="open-link" href="./Experiment-05/index.html">Open</a></td>
+          </tr>
+          <tr>
+            <td class="exp-num">06</td>
+            <td class="topic">Forms &amp; A11y</td>
+            <td>Create an HTML5 online student registration form using text fields, password fields, radio buttons, checkboxes, dropdown lists, text areas, and buttons.</td>
+            <td><a class="open-link" href="./Experiment-06/index.html">Open</a></td>
+          </tr>
+          <tr>
+            <td class="exp-num">07</td>
+            <td class="topic">Forms &amp; A11y</td>
+            <td>Enhance the student registration form by implementing HTML5 validation using required, pattern, min, max, minlength, maxlength, email, and other attributes.</td>
+            <td><a class="open-link" href="./Experiment-07/index.html">Open</a></td>
+          </tr>
+          <tr>
+            <td class="exp-num">08</td>
+            <td class="topic">Forms &amp; A11y</td>
+            <td>Prepare an online college course webpage using suitable meta tags, favicon, page title, semantic elements, headings, and basic SEO practices.</td>
+            <td><a class="open-link" href="./Experiment-08/index.html">Open</a></td>
+          </tr>
+          <tr>
+            <td class="exp-num">09</td>
+            <td class="topic">Forms &amp; A11y</td>
+            <td>Create a college/student portal webpage with a well-organized navigation menu, structured content sections, buttons, forms, and feedback messages.</td>
+            <td><a class="open-link" href="./Experiment-09/index.html">Open</a></td>
+          </tr>
+          <tr>
+            <td class="exp-num">10</td>
+            <td class="topic">Forms &amp; A11y</td>
+            <td>Improve the college/student webpage with semantic HTML, meaningful labels, alt text, accessible form controls, keyboard navigation, and ARIA features.</td>
+            <td><a class="open-link" href="./Experiment-10/index.html">Open</a></td>
+          </tr>
+          <tr>
+            <td class="exp-num">11</td>
+            <td class="topic">CSS3 &amp; Layout</td>
+            <td>Create a webpage and style it using inline, internal, and external CSS, demonstrating selectors, colors, units, typography, and text styling.</td>
+            <td><a class="open-link" href="./Experiment-11/index.html">Open</a></td>
+          </tr>
+          <tr>
+            <td class="exp-num">12</td>
+            <td class="topic">CSS3 &amp; Layout</td>
+            <td>Create a student profile webpage demonstrating element, class, ID, attribute, and combined selectors along with CSS specificity and inheritance.</td>
+            <td><a class="open-link" href="./Experiment-12/index.html">Open</a></td>
+          </tr>
+          <tr>
+            <td class="exp-num">13</td>
+            <td class="topic">CSS3 &amp; Layout</td>
+            <td>Design a product/service card layout using margins, padding, borders, backgrounds, width, height, and the CSS box-sizing property.</td>
+            <td><a class="open-link" href="./Experiment-13/index.html">Open</a></td>
+          </tr>
+          <tr>
+            <td class="exp-num">14</td>
+            <td class="topic">CSS3 &amp; Layout</td>
+            <td>Develop a responsive food menu or product catalogue using CSS Flexbox for alignment, spacing, direction, wrapping, and sizing.</td>
+            <td><a class="open-link" href="./Experiment-14/index.html">Open</a></td>
+          </tr>
+          <tr>
+            <td class="exp-num">15</td>
+            <td class="topic">CSS3 &amp; Layout</td>
+            <td>Create a responsive news portal webpage that adapts across mobile, tablet, and desktop using viewport units, relative units, breakpoints, and media queries.</td>
+            <td><a class="open-link" href="./Experiment-15/index.html">Open</a></td>
+          </tr>
+          <tr>
+            <td class="exp-num">16</td>
+            <td class="topic">CSS3 &amp; Layout</td>
+            <td>Develop a webpage using CSS pseudo-classes (:hover, :focus, :nth-child) and pseudo-elements (::before, ::after, ::first-letter).</td>
+            <td><a class="open-link" href="./Experiment-16/index.html">Open</a></td>
+          </tr>
+          <tr>
+            <td class="exp-num">17</td>
+            <td class="topic">CSS3 &amp; Layout</td>
+            <td>Develop a website applying CSS transforms (scale, rotate, translate), transitions, and @keyframes animations to UI elements.</td>
+            <td><a class="open-link" href="./Experiment-17/index.html">Open</a></td>
+          </tr>
+          <tr>
+            <td class="exp-num">18</td>
+            <td class="topic">Bootstrap &amp; Deploy</td>
+            <td>Develop a responsive Web Page Layout using the Bootstrap 5 12-column Grid System and Utility Classes.</td>
+            <td><a class="open-link" href="./Experiment-18/index.html">Open</a></td>
+          </tr>
+          <tr>
+            <td class="exp-num">19</td>
+            <td class="topic">Bootstrap &amp; Deploy</td>
+            <td>Build a student portal interface using Bootstrap Navbar, responsive navigation, forms, buttons, cards, and grid components.</td>
+            <td><a class="open-link" href="./Experiment-19/index.html">Open</a></td>
+          </tr>
+          <tr>
+            <td class="exp-num">20</td>
+            <td class="topic">Bootstrap &amp; Deploy</td>
+            <td>Identify and fix layout alignment bugs, broken hyperlinks, and HTML5/CSS3 syntax errors using Browser Developer Tools and W3C validation.</td>
+            <td><a class="open-link" href="./Experiment-20/index.html">Open</a></td>
+          </tr>
+          <tr>
+            <td class="exp-num">21</td>
+            <td class="topic">Bootstrap &amp; Deploy</td>
+            <td>Test a responsive college event webpage across browsers and screen sizes, resolve compatibility issues, and optimize images, CSS, and media.</td>
+            <td><a class="open-link" href="./Experiment-21/index.html">Open</a></td>
+          </tr>
+          <tr>
+            <td class="exp-num">22</td>
+            <td class="topic">Bootstrap &amp; Deploy</td>
+            <td>Deploy a tested and optimized static website on GitHub Pages by creating and configuring a public repository and uploading website files.</td>
+            <td><a class="open-link" href="./Experiment-22/index.html">Open</a></td>
+          </tr>
+          <tr>
+            <td class="exp-num">23</td>
+            <td class="topic">Bootstrap &amp; Deploy</td>
+            <td>Perform post-deployment website maintenance by updating content, fixing broken links, re-validating HTML5/CSS3, and verifying accessibility.</td>
+            <td><a class="open-link" href="./Experiment-23/index.html">Open</a></td>
+          </tr>
+          <tr>
+            <td class="exp-num">24</td>
+            <td class="topic">Bootstrap &amp; Deploy</td>
+            <td>Develop and deploy a complete responsive website ('Chitkara CSE Innovation &amp; Event Hub') integrating HTML5, CSS3, Bootstrap 5, and GitHub Pages.</td>
+            <td><a class="open-link" href="./Experiment-24/index.html">Open</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
-      <nav aria-label="Filter by Unit">
-        <p class="nav-label">Curriculum Units</p>
-        <div class="unit-nav">
-          <button class="unit-btn active" data-cat="all" type="button">
-            <span>All Experiments</span><span class="unit-count">24</span>
-          </button>
-          <button class="unit-btn" data-cat="html" type="button">
-            <span>I. HTML5 &amp; HTTP</span><span class="unit-count">05</span>
-          </button>
-          <button class="unit-btn" data-cat="forms" type="button">
-            <span>II. Forms, SEO &amp; A11y</span><span class="unit-count">05</span>
-          </button>
-          <button class="unit-btn" data-cat="css" type="button">
-            <span>III. CSS3 &amp; Responsive</span><span class="unit-count">07</span>
-          </button>
-          <button class="unit-btn" data-cat="bootstrap" type="button">
-            <span>IV. Bootstrap &amp; Deploy</span><span class="unit-count">07</span>
-          </button>
-        </div>
-      </nav>
-
-      <div class="sidebar-controls">
-        <button id="inkToggle" class="mode-toggle" type="button">Switch to Ink Mode</button>
-      </div>
-    </aside>
-
-    <!-- Right Main Canvas -->
-    <main class="main-canvas">
-      <div class="utility-bar">
-        <div class="search-wrap">
-          <input id="searchInput" class="search-input" type="search" placeholder="Filter by keyword, tag, or lab number (e.g. Flexbox, 11)..." aria-label="Search experiments">
-        </div>
-        <div class="utility-right">
-          <div class="view-switch" role="group" aria-label="Layout View Switcher">
-            <button id="btnGridView" class="view-btn active" type="button">Cards</button>
-            <button id="btnTableView" class="view-btn" type="button">Table</button>
-          </div>
-          <div id="statusPill" class="status-pill">24 / 24 Shown</div>
-        </div>
-      </div>
-
-      <section class="spotlight" aria-label="Capstone Mini Project Spotlight">
-        <div>
-          <span class="spotlight-tag">&#9733; Capstone Mini Project &bull; Experiment 24</span>
-          <h2>Chitkara CSE Student Innovation &amp; Event Hub</h2>
-          <p>Responsive final project integrating semantic HTML5, custom CSS3 transitions, Bootstrap 5 grid architecture, WCAG accessibility, and GitHub Pages deployment.</p>
-        </div>
-        <a class="spotlight-cta" href="./Experiment-24/index.html">Open Mini Project &rarr;</a>
-      </section>
-
-      <!-- Card View -->
-      <section id="bentoGrid" class="bento-grid" aria-label="Experiments Cards"></section>
-
-      <!-- Table View -->
-      <section id="tableWrap" class="table-wrap" aria-label="Experiments Table">
-        <table>
-          <thead>
-            <tr>
-              <th>Lab #</th>
-              <th>Unit / Topic</th>
-              <th>Experiment Objective</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="tableBody"></tbody>
-        </table>
-      </section>
-
-      <footer class="main-footer">
-        <span>&copy; 2026 Priyansh (2610990827) &mdash; B.E. Computer Science &amp; Engineering</span>
-        <span>Department of CSE, Chitkara University, Rajpura, Punjab</span>
-      </footer>
-    </main>
+    <footer>
+      &copy; 2026 Priyansh (2610990827) &mdash; Department of CSE, Chitkara University, Rajpura, Punjab
+    </footer>
   </div>
-
-  <script>
-    (function () {
-      const experiments = [
-        { num: "01", cat: "html", label: "HTML5 & HTTP", aim: "Explain Client-Server Architecture and observe HTTP Requests and Responses using Browser Developer Tools." },
-        { num: "02", cat: "html", label: "HTML5 & HTTP", aim: "Create a basic HTML5 webpage for a personal profile demonstrating document structure, headings, paragraphs, text formatting, comments, and hyperlinks." },
-        { num: "03", cat: "html", label: "HTML5 & HTTP", aim: "Build a department webpage using semantic HTML5 elements such as <header>, <nav>, <section>, <article>, <aside>, and <footer>." },
-        { num: "04", cat: "html", label: "HTML5 & HTTP", aim: "Develop a course information webpage using ordered and unordered lists, nested lists, tables, hyperlinks, and navigation links." },
-        { num: "05", cat: "html", label: "HTML5 & HTTP", aim: "Create a college event webpage incorporating images, audio, and video using appropriate HTML5 elements and attributes." },
-        { num: "06", cat: "forms", label: "Forms & A11y", aim: "Create an HTML5 online student registration form using text fields, password fields, radio buttons, checkboxes, dropdown lists, text areas, and buttons." },
-        { num: "07", cat: "forms", label: "Forms & A11y", aim: "Enhance the student registration form by implementing HTML5 validation using required, pattern, min, max, minlength, maxlength, email, and other attributes." },
-        { num: "08", cat: "forms", label: "Forms & A11y", aim: "Prepare an online college course webpage using suitable meta tags, favicon, page title, semantic elements, headings, and basic SEO practices." },
-        { num: "09", cat: "forms", label: "Forms & A11y", aim: "Create a college/student portal webpage with a well-organized navigation menu, structured content sections, buttons, forms, and feedback messages." },
-        { num: "10", cat: "forms", label: "Forms & A11y", aim: "Improve the college/student webpage with semantic HTML, meaningful labels, alt text, accessible form controls, keyboard navigation, and ARIA features." },
-        { num: "11", cat: "css", label: "CSS3 & Layout", aim: "Create a webpage and style it using inline, internal, and external CSS, demonstrating selectors, colors, units, typography, and text styling." },
-        { num: "12", cat: "css", label: "CSS3 & Layout", aim: "Create a student profile webpage demonstrating element, class, ID, attribute, and combined selectors along with CSS specificity and inheritance." },
-        { num: "13", cat: "css", label: "CSS3 & Layout", aim: "Design a product/service card layout using margins, padding, borders, backgrounds, width, height, and the CSS box-sizing property." },
-        { num: "14", cat: "css", label: "CSS3 & Layout", aim: "Develop a responsive food menu or product catalogue using CSS Flexbox for alignment, spacing, direction, wrapping, and sizing." },
-        { num: "15", cat: "css", label: "CSS3 & Layout", aim: "Create a responsive news portal webpage that adapts across mobile, tablet, and desktop using viewport units, relative units, breakpoints, and media queries." },
-        { num: "16", cat: "css", label: "CSS3 & Layout", aim: "Develop a webpage using CSS pseudo-classes (:hover, :focus, :nth-child) and pseudo-elements (::before, ::after, ::first-letter)." },
-        { num: "17", cat: "css", label: "CSS3 & Layout", aim: "Develop a website applying CSS transforms (scale, rotate, translate), transitions, and @keyframes animations to UI elements." },
-        { num: "18", cat: "bootstrap", label: "Bootstrap & Deploy", aim: "Develop a responsive Web Page Layout using the Bootstrap 5 12-column Grid System and Utility Classes." },
-        { num: "19", cat: "bootstrap", label: "Bootstrap & Deploy", aim: "Build a student portal interface using Bootstrap Navbar, responsive navigation, forms, buttons, cards, and grid components." },
-        { num: "20", cat: "bootstrap", label: "Bootstrap & Deploy", aim: "Identify and fix layout alignment bugs, broken hyperlinks, and HTML5/CSS3 syntax errors using Browser Developer Tools and W3C validation." },
-        { num: "21", cat: "bootstrap", label: "Bootstrap & Deploy", aim: "Test a responsive college event webpage across browsers and screen sizes, resolve compatibility issues, and optimize images, CSS, and media." },
-        { num: "22", cat: "bootstrap", label: "Bootstrap & Deploy", aim: "Deploy a tested and optimized static website on GitHub Pages by creating and configuring a public repository and uploading website files." },
-        { num: "23", cat: "bootstrap", label: "Bootstrap & Deploy", aim: "Perform post-deployment website maintenance by updating content, fixing broken links, re-validating HTML5/CSS3, and verifying accessibility." },
-        { num: "24", cat: "bootstrap", label: "Bootstrap & Deploy", aim: "Develop and deploy a complete responsive website ('Chitkara CSE Innovation & Event Hub') integrating HTML5, CSS3, Bootstrap 5, and GitHub Pages." }
-      ];
-
-      const gridEl = document.getElementById("bentoGrid");
-      const tableBodyEl = document.getElementById("tableBody");
-      const tableWrapEl = document.getElementById("tableWrap");
-      const searchInput = document.getElementById("searchInput");
-      const statusPill = document.getElementById("statusPill");
-      const unitBtns = document.querySelectorAll(".unit-btn");
-      const inkToggle = document.getElementById("inkToggle");
-      const btnGridView = document.getElementById("btnGridView");
-      const btnTableView = document.getElementById("btnTableView");
-
-      let activeCat = "all";
-
-      function escapeHtml(str) {
-        return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      }
-
-      function render() {
-        const q = searchInput.value.trim().toLowerCase();
-        const filtered = experiments.filter(function (exp) {
-          const matchCat = activeCat === "all" || exp.cat === activeCat;
-          const matchText = (exp.num + " " + exp.label + " " + exp.aim).toLowerCase().includes(q);
-          return matchCat && matchText;
-        });
-
-        statusPill.textContent = filtered.length + " / " + experiments.length + " Shown";
-
-        gridEl.innerHTML = filtered.map(function (exp) {
-          const href = "./Experiment-" + exp.num + "/index.html";
-          return (
-            '<article class="lab-card">' +
-              '<div>' +
-                '<div class="lab-head">' +
-                  '<span class="lab-index">LAB #' + exp.num + '</span>' +
-                  '<span class="lab-badge cat-' + exp.cat + '">' + exp.label + '</span>' +
-                '</div>' +
-                '<p class="lab-aim">' + escapeHtml(exp.aim) + '</p>' +
-              '</div>' +
-              '<div class="lab-footer">' +
-                '<span class="lab-path">Experiment-' + exp.num + '/</span>' +
-                '<a class="lab-open" href="' + href + '">Open &rarr;</a>' +
-              '</div>' +
-            '</article>'
-          );
-        }).join("");
-
-        tableBodyEl.innerHTML = filtered.map(function (exp) {
-          const href = "./Experiment-" + exp.num + "/index.html";
-          return (
-            '<tr>' +
-              '<td><strong>#' + exp.num + '</strong></td>' +
-              '<td><span class="lab-badge cat-' + exp.cat + '">' + exp.label + '</span></td>' +
-              '<td>' + escapeHtml(exp.aim) + '</td>' +
-              '<td><a class="lab-open" href="' + href + '">Open &rarr;</a></td>' +
-            '</tr>'
-          );
-        }).join("");
-      }
-
-      unitBtns.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          unitBtns.forEach(function (b) { b.classList.remove("active"); });
-          btn.classList.add("active");
-          activeCat = btn.dataset.cat;
-          render();
-        });
-      });
-
-      searchInput.addEventListener("input", render);
-
-      inkToggle.addEventListener("click", function () {
-        document.body.classList.toggle("ink-mode");
-        inkToggle.textContent = document.body.classList.contains("ink-mode")
-          ? "Switch to Paper Mode"
-          : "Switch to Ink Mode";
-      });
-
-      btnGridView.addEventListener("click", function () {
-        btnGridView.classList.add("active");
-        btnTableView.classList.remove("active");
-        gridEl.style.display = "grid";
-        tableWrapEl.style.display = "none";
-      });
-
-      btnTableView.addEventListener("click", function () {
-        btnTableView.classList.add("active");
-        btnGridView.classList.remove("active");
-        gridEl.style.display = "none";
-        tableWrapEl.style.display = "block";
-      });
-
-      render();
-    })();
-  </script>
 </body>
 </html>
