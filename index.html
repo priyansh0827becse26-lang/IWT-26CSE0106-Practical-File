@@ -3,340 +3,427 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Practical File for Introduction to Web Technologies (26CSE0106) by Priyansh - Chitkara University">
-  <title>IWT Practical File (26CSE0106) - Priyansh</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+  <meta name="description" content="Practical File for Internet and Web Technologies (26CSE0106) - Priyansh Grover">
+  <title>IWT Practical File (26CSE0106) - Priyansh Grover</title>
 
+  <!-- Internal CSS: Plain, beginner-friendly styling (no JS, no animations) -->
+  <style>
     body {
-      margin: 0;
-      padding: 24px 16px;
       font-family: Arial, Helvetica, sans-serif;
-      background-color: #f4f6f8;
-      color: #222222;
+      background-color: #ffffff;
+      color: #1a202c;
+      margin: 0;
+      padding: 28px 16px;
       line-height: 1.5;
     }
 
-    .container {
-      max-width: 960px;
+    /* Main Academic Page Container */
+    .page-container {
+      max-width: 1020px;
       margin: 0 auto;
       background-color: #ffffff;
-      border: 1px solid #dcdcdc;
-      border-radius: 6px;
+      border: 2px solid #102a43;
       padding: 28px 32px;
     }
 
-    header {
+    /* Top Header */
+    .page-header {
       text-align: center;
-      border-bottom: 2px solid #2563eb;
+      border-bottom: 2px solid #102a43;
       padding-bottom: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
-    header h1 {
-      margin: 0 0 6px;
-      font-size: 1.65rem;
-      color: #1e293b;
+    .university-name {
+      margin: 0 0 6px 0;
+      font-size: 13px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #0f766e;
     }
 
-    header p {
+    .page-header h1 {
+      margin: 0 0 6px 0;
+      font-size: 24px;
+      color: #002855;
+    }
+
+    .course-subtitle {
       margin: 0;
-      color: #555555;
-      font-size: 0.98rem;
+      font-size: 15px;
+      color: #102a43;
+      font-weight: bold;
     }
 
-    .student-info {
-      background-color: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 4px;
-      padding: 14px 18px;
-      margin-bottom: 24px;
+    /* Section Headings with Subtle Teal Left Accent */
+    h2 {
+      font-size: 18px;
+      color: #002855;
+      border-left: 4px solid #0d9488;
+      padding-left: 10px;
+      margin: 22px 0 12px 0;
     }
 
-    .student-info h2 {
-      margin: 0 0 10px;
-      font-size: 1.05rem;
-      color: #1e293b;
-    }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 8px 20px;
-      font-size: 0.92rem;
-    }
-
-    .info-grid p {
-      margin: 0;
-    }
-
-    h2.section-title {
-      font-size: 1.15rem;
-      color: #1e293b;
-      margin: 0 0 12px;
-    }
-
-    .table-wrapper {
-      overflow-x: auto;
-    }
-
+    /* Tables */
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.92rem;
+      margin-bottom: 20px;
+      font-size: 14px;
     }
 
-    th, td {
-      border: 1px solid #dddddd;
-      padding: 10px 12px;
+    th,
+    td {
+      border: 1px solid #1e293b;
+      padding: 9px 11px;
       text-align: left;
       vertical-align: top;
     }
 
-    th {
-      background-color: #2563eb;
-      color: #ffffff;
+    /* Student & Course Details Table */
+    .info-table th {
+      background-color: #e6eef7;
+      color: #002855;
+      width: 18%;
       font-weight: bold;
     }
 
-    tr:nth-child(even) td {
-      background-color: #f9fafb;
+    .info-table td {
+      background-color: #ffffff;
+      width: 32%;
     }
 
-    tr:hover td {
-      background-color: #eff6ff;
-    }
-
-    .exp-num {
+    /* Practicals Index Table with Soft Slate-Blue Header */
+    .index-table th {
+      background-color: #dce6f2;
+      color: #002855;
       font-weight: bold;
-      white-space: nowrap;
+      border-bottom: 2px solid #102a43;
+    }
+
+    .index-table tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+
+    .index-table tr:hover td {
+      background-color: #eef5fc;
+    }
+
+    .col-pno {
+      width: 82px;
       text-align: center;
-    }
-
-    .topic {
+      font-weight: bold;
       white-space: nowrap;
-      color: #475569;
-      font-size: 0.88rem;
+      color: #002855;
     }
 
-    .open-link {
+    .col-lab {
+      width: 88px;
+      text-align: center;
+      font-weight: bold;
+      white-space: nowrap;
+      color: #334e68;
+    }
+
+    .col-co {
+      width: 92px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .col-link {
+      width: 86px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* Soft CO Badge */
+    .co-badge {
       display: inline-block;
-      padding: 5px 12px;
-      background-color: #2563eb;
-      color: #ffffff;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: bold;
+      color: #0f5132;
+      background-color: #e6f4f1;
+      border: 1px solid #99d5c9;
+      border-radius: 3px;
+    }
+
+    /* Practical Open Link */
+    .practical-link {
+      display: inline-block;
+      padding: 4px 10px;
+      color: #002855;
+      background-color: #ffffff;
+      border: 1px solid #002855;
       text-decoration: none;
-      border-radius: 4px;
-      font-size: 0.85rem;
-      white-space: nowrap;
+      font-weight: bold;
+      font-size: 13px;
     }
 
-    .open-link:hover {
-      background-color: #1d4ed8;
+    .practical-link:hover {
+      background-color: #002855;
+      color: #ffffff;
     }
 
-    footer {
-      margin-top: 28px;
-      padding-top: 14px;
-      border-top: 1px solid #e2e8f0;
+    /* Footer */
+    .page-footer {
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid #1e293b;
       text-align: center;
-      font-size: 0.85rem;
-      color: #64748b;
+      font-size: 13px;
+      color: #334e68;
     }
 
-    @media (max-width: 600px) {
-      .container {
-        padding: 18px 14px;
+    /* Simple Responsive Support */
+    @media (max-width: 700px) {
+      .page-container {
+        padding: 16px 12px;
       }
 
-      header h1 {
-        font-size: 1.35rem;
+      .info-table th,
+      .info-table td {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .index-table {
+        font-size: 13px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Introduction to Web Technologies (26CSE0106)</h1>
-      <p>Practical File &mdash; List of Experiments (01 to 24)</p>
+
+  <div class="page-container">
+
+    <!-- Academic Header -->
+    <header class="page-header">
+      <p class="university-name">Chitkara University, Punjab &mdash; Department of Computer Science &amp; Engineering</p>
+      <h1>Internet and Web Technologies (26CSE0106)</h1>
+      <p class="course-subtitle">Practical File &bull; 1st Year, 1st Semester B.E. CSE</p>
     </header>
 
-    <section class="student-info">
-      <h2>Student Details</h2>
-      <div class="info-grid">
-        <p><strong>Name:</strong> Priyansh</p>
-        <p><strong>Roll No.:</strong> 2610990827</p>
-        <p><strong>Group &amp; Semester:</strong> G-13, 1st Semester (CSE)</p>
-        <p><strong>Faculty:</strong> Dr. Aman Kumar</p>
-        <p><strong>University:</strong> Chitkara University, Punjab</p>
-      </div>
+    <!-- Student & Course Details -->
+    <section>
+      <h2>Student &amp; Course Details</h2>
+      <table class="info-table">
+        <tr>
+          <th>Student Name</th>
+          <td>Priyansh Grover</td>
+          <th>Roll No.</th>
+          <td>2610990827</td>
+        </tr>
+        <tr>
+          <th>Subject</th>
+          <td>Internet and Web Technologies (26CSE0106)</td>
+          <th>Group</th>
+          <td>G-13</td>
+        </tr>
+        <tr>
+          <th>Class / Sem</th>
+          <td>1st Year, 1st Semester B.E. CSE</td>
+          <th>Faculty</th>
+          <td>Dr. Aman Kumar</td>
+        </tr>
+      </table>
     </section>
 
-    <h2 class="section-title">Experiments Index</h2>
-    <div class="table-wrapper">
-      <table>
+    <!-- Index of Practicals (Mapped to Lab Plan 1-60) -->
+    <section>
+      <h2>Index of Practicals (Lab Plan: Lab No. 1 to 60)</h2>
+      <table class="index-table">
         <thead>
           <tr>
-            <th>Exp. No.</th>
-            <th>Topic</th>
-            <th>Aim / Objective</th>
-            <th>Action</th>
+            <th class="col-pno">Practical</th>
+            <th class="col-lab">Lab No.</th>
+            <th class="col-co">CO</th>
+            <th>Aim / Experiment Statement</th>
+            <th class="col-link">File</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td class="exp-num">01</td>
-            <td class="topic">HTML5 &amp; HTTP</td>
+            <td class="col-pno">Practical 01</td>
+            <td class="col-lab">Lab 1-2</td>
+            <td class="col-co"><span class="co-badge">CO1</span></td>
             <td>Explain Client-Server Architecture and observe HTTP Requests and Responses using Browser Developer Tools.</td>
-            <td><a class="open-link" href="./Experiment-01/index.html">Open</a></td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-01/index.html">Open</a></td>
           </tr>
           <tr>
-            <td class="exp-num">02</td>
-            <td class="topic">HTML5 &amp; HTTP</td>
-            <td>Create a basic HTML5 webpage for a personal profile demonstrating document structure, headings, paragraphs, text formatting, comments, and hyperlinks.</td>
-            <td><a class="open-link" href="./Experiment-02/index.html">Open</a></td>
+            <td class="col-pno">Practical 02</td>
+            <td class="col-lab">Lab 3-4</td>
+            <td class="col-co"><span class="co-badge">CO2</span></td>
+            <td>Create a basic HTML5 webpage for a personal profile demonstrating the HTML5 document structure, headings, paragraphs, text formatting, comments, and hyperlinks.</td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-02/index.html">Open</a></td>
           </tr>
           <tr>
-            <td class="exp-num">03</td>
-            <td class="topic">HTML5 &amp; HTTP</td>
+            <td class="col-pno">Practical 03</td>
+            <td class="col-lab">Lab 5-6</td>
+            <td class="col-co"><span class="co-badge">CO2</span></td>
             <td>Build a department webpage using semantic HTML5 elements such as &lt;header&gt;, &lt;nav&gt;, &lt;section&gt;, &lt;article&gt;, &lt;aside&gt;, and &lt;footer&gt;.</td>
-            <td><a class="open-link" href="./Experiment-03/index.html">Open</a></td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-03/index.html">Open</a></td>
           </tr>
           <tr>
-            <td class="exp-num">04</td>
-            <td class="topic">HTML5 &amp; HTTP</td>
+            <td class="col-pno">Practical 04</td>
+            <td class="col-lab">Lab 7-8</td>
+            <td class="col-co"><span class="co-badge">CO2</span></td>
             <td>Develop a course information webpage using ordered and unordered lists, nested lists, tables, hyperlinks, and navigation links.</td>
-            <td><a class="open-link" href="./Experiment-04/index.html">Open</a></td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-04/index.html">Open</a></td>
           </tr>
           <tr>
-            <td class="exp-num">05</td>
-            <td class="topic">HTML5 &amp; HTTP</td>
+            <td class="col-pno">Practical 05</td>
+            <td class="col-lab">Lab 9-10</td>
+            <td class="col-co"><span class="co-badge">CO2</span></td>
             <td>Create a college event webpage incorporating images, audio, and video using appropriate HTML5 elements and attributes.</td>
-            <td><a class="open-link" href="./Experiment-05/index.html">Open</a></td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-05/index.html">Open</a></td>
           </tr>
           <tr>
-            <td class="exp-num">06</td>
-            <td class="topic">Forms &amp; A11y</td>
-            <td>Create an HTML5 online student registration form using text fields, password fields, radio buttons, checkboxes, dropdown lists, text areas, and buttons.</td>
-            <td><a class="open-link" href="./Experiment-06/index.html">Open</a></td>
+            <td class="col-pno">Practical 06</td>
+            <td class="col-lab">Lab 11-12</td>
+            <td class="col-co"><span class="co-badge">CO2</span></td>
+            <td>A college wants to collect student information through an online registration portal. Create an HTML5 form using text fields, password fields, radio buttons, checkboxes, dropdown lists, text areas, and buttons.</td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-06/index.html">Open</a></td>
           </tr>
           <tr>
-            <td class="exp-num">07</td>
-            <td class="topic">Forms &amp; A11y</td>
-            <td>Enhance the student registration form by implementing HTML5 validation using required, pattern, min, max, minlength, maxlength, email, and other attributes.</td>
-            <td><a class="open-link" href="./Experiment-07/index.html">Open</a></td>
+            <td class="col-pno">Practical 07</td>
+            <td class="col-lab">Lab 13-14</td>
+            <td class="col-co"><span class="co-badge">CO2</span></td>
+            <td>Enhance the student registration form by implementing HTML5 validation using required, pattern, min, max, minlength, maxlength, email, and other appropriate attributes.</td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-07/index.html">Open</a></td>
           </tr>
           <tr>
-            <td class="exp-num">08</td>
-            <td class="topic">Forms &amp; A11y</td>
+            <td class="col-pno">Practical 08</td>
+            <td class="col-lab">Lab 15-16</td>
+            <td class="col-co"><span class="co-badge">CO2</span></td>
             <td>Prepare an online college course webpage using suitable meta tags, favicon, page title, semantic elements, headings, and basic SEO practices.</td>
-            <td><a class="open-link" href="./Experiment-08/index.html">Open</a></td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-08/index.html">Open</a></td>
           </tr>
           <tr>
-            <td class="exp-num">09</td>
-            <td class="topic">Forms &amp; A11y</td>
-            <td>Create a college/student portal webpage with a well-organized navigation menu, structured content sections, buttons, forms, and feedback messages.</td>
-            <td><a class="open-link" href="./Experiment-09/index.html">Open</a></td>
+            <td class="col-pno">Practical 09</td>
+            <td class="col-lab">Lab 17-18</td>
+            <td class="col-co"><span class="co-badge">CO3</span></td>
+            <td>Create a college/student portal webpage with a well-organized navigation menu, clearly structured content sections, buttons, forms, and feedback messages. Apply basic UI/UX principles to ensure that the interface is intuitive, consistent, and easy to navigate.</td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-09/index.html">Open</a></td>
           </tr>
           <tr>
-            <td class="exp-num">10</td>
-            <td class="topic">Forms &amp; A11y</td>
-            <td>Improve the college/student webpage with semantic HTML, meaningful labels, alt text, accessible form controls, keyboard navigation, and ARIA features.</td>
-            <td><a class="open-link" href="./Experiment-10/index.html">Open</a></td>
+            <td class="col-pno">Practical 10</td>
+            <td class="col-lab">Lab 19-20</td>
+            <td class="col-co"><span class="co-badge">CO3</span></td>
+            <td>Improve the college/student webpage by implementing semantic HTML elements, meaningful labels, alternative text for images, accessible form controls, keyboard-friendly navigation, and appropriate accessibility features to make the webpage usable by a wider range of users.</td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-10/index.html">Open</a></td>
           </tr>
           <tr>
-            <td class="exp-num">11</td>
-            <td class="topic">CSS3 &amp; Layout</td>
-            <td>Create a webpage and style it using inline, internal, and external CSS, demonstrating selectors, colors, units, typography, and text styling.</td>
-            <td><a class="open-link" href="./Experiment-11/index.html">Open</a></td>
+            <td class="col-pno">Practical 11</td>
+            <td class="col-lab">Lab 21-22</td>
+            <td class="col-co"><span class="co-badge">CO4</span></td>
+            <td>Create a webpage and style it using inline, internal, and external CSS, demonstrating selectors, colors, units, typography, and basic text styling.</td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-11/index.html">Open</a></td>
           </tr>
           <tr>
-            <td class="exp-num">12</td>
-            <td class="topic">CSS3 &amp; Layout</td>
-            <td>Create a student profile webpage demonstrating element, class, ID, attribute, and combined selectors along with CSS specificity and inheritance.</td>
-            <td><a class="open-link" href="./Experiment-12/index.html">Open</a></td>
+            <td class="col-pno">Practical 12</td>
+            <td class="col-lab">Lab 23-24</td>
+            <td class="col-co"><span class="co-badge">CO4</span></td>
+            <td>Create a student profile webpage demonstrating element, class, ID, attribute, and combined selectors along with specificity, and inheritance.</td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-12/index.html">Open</a></td>
           </tr>
           <tr>
-            <td class="exp-num">13</td>
-            <td class="topic">CSS3 &amp; Layout</td>
+            <td class="col-pno">Practical 13</td>
+            <td class="col-lab">Lab 25-26</td>
+            <td class="col-co"><span class="co-badge">CO4</span></td>
             <td>Design a product/service card layout using margins, padding, borders, backgrounds, width, height, and the CSS box-sizing property.</td>
-            <td><a class="open-link" href="./Experiment-13/index.html">Open</a></td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-13/index.html">Open</a></td>
           </tr>
           <tr>
-            <td class="exp-num">14</td>
-            <td class="topic">CSS3 &amp; Layout</td>
+            <td class="col-pno">Practical 14</td>
+            <td class="col-lab">Lab 27-28</td>
+            <td class="col-co"><span class="co-badge">CO4</span></td>
             <td>Develop a responsive food menu or product catalogue using CSS Flexbox for alignment, spacing, direction, wrapping, and sizing.</td>
-            <td><a class="open-link" href="./Experiment-14/index.html">Open</a></td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-14/index.html">Open</a></td>
           </tr>
           <tr>
-            <td class="exp-num">15</td>
-            <td class="topic">CSS3 &amp; Layout</td>
-            <td>Create a responsive news portal webpage that adapts across mobile, tablet, and desktop using viewport units, relative units, breakpoints, and media queries.</td>
-            <td><a class="open-link" href="./Experiment-15/index.html">Open</a></td>
+            <td class="col-pno">Practical 15</td>
+            <td class="col-lab">Lab 29-30</td>
+            <td class="col-co"><span class="co-badge">CO4</span></td>
+            <td>A news portal needs to work across mobile phones, tablets, and desktops. Create a responsive webpage using viewport units, relative units, breakpoints, and media queries.</td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-15/index.html">Open</a></td>
           </tr>
           <tr>
-            <td class="exp-num">16</td>
-            <td class="topic">CSS3 &amp; Layout</td>
-            <td>Develop a webpage using CSS pseudo-classes (:hover, :focus, :nth-child) and pseudo-elements (::before, ::after, ::first-letter).</td>
-            <td><a class="open-link" href="./Experiment-16/index.html">Open</a></td>
+            <td class="col-pno">Practical 16</td>
+            <td class="col-lab">Lab 31-32</td>
+            <td class="col-co"><span class="co-badge">CO4</span></td>
+            <td>Develop any webpage with pseudo-classes and pseudo-elements. Use pseudo-elements ::before and ::after to insert decorative or functional content without modifying HTML.</td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-16/index.html">Open</a></td>
           </tr>
           <tr>
-            <td class="exp-num">17</td>
-            <td class="topic">CSS3 &amp; Layout</td>
-            <td>Develop a website applying CSS transforms (scale, rotate, translate), transitions, and @keyframes animations to UI elements.</td>
-            <td><a class="open-link" href="./Experiment-17/index.html">Open</a></td>
+            <td class="col-pno">Practical 17</td>
+            <td class="col-lab">Lab 33-34</td>
+            <td class="col-co"><span class="co-badge">CO4</span></td>
+            <td>Develop a website by applying CSS transforms, transitions, and keyframe animations to images, buttons, cards, and other interface elements.</td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-17/index.html">Open</a></td>
           </tr>
           <tr>
-            <td class="exp-num">18</td>
-            <td class="topic">Bootstrap &amp; Deploy</td>
-            <td>Develop a responsive Web Page Layout using the Bootstrap 5 12-column Grid System and Utility Classes.</td>
-            <td><a class="open-link" href="./Experiment-18/index.html">Open</a></td>
+            <td class="col-pno">Practical 18</td>
+            <td class="col-lab">Lab 35-36</td>
+            <td class="col-co"><span class="co-badge">CO5</span></td>
+            <td>Develop a Web Page Layout using Bootstrap Grid System and Utility Classes.</td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-18/index.html">Open</a></td>
           </tr>
           <tr>
-            <td class="exp-num">19</td>
-            <td class="topic">Bootstrap &amp; Deploy</td>
+            <td class="col-pno">Practical 19</td>
+            <td class="col-lab">Lab 37-38</td>
+            <td class="col-co"><span class="co-badge">CO5</span></td>
             <td>Build a student portal interface using Bootstrap Navbar, responsive navigation, forms, buttons, cards, and grid components.</td>
-            <td><a class="open-link" href="./Experiment-19/index.html">Open</a></td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-19/index.html">Open</a></td>
           </tr>
           <tr>
-            <td class="exp-num">20</td>
-            <td class="topic">Bootstrap &amp; Deploy</td>
-            <td>Identify and fix layout alignment bugs, broken hyperlinks, and HTML5/CSS3 syntax errors using Browser Developer Tools and W3C validation.</td>
-            <td><a class="open-link" href="./Experiment-20/index.html">Open</a></td>
+            <td class="col-pno">Practical 20</td>
+            <td class="col-lab">Lab 39-40</td>
+            <td class="col-co"><span class="co-badge">CO6</span></td>
+            <td>A college website has been developed using HTML5 and CSS3, but some elements are incorrectly aligned, links are not working, and the webpage contains HTML and CSS errors. Identify and correct the errors using Browser Developer Tools and validate the corrected HTML and CSS code.</td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-20/index.html">Open</a></td>
           </tr>
           <tr>
-            <td class="exp-num">21</td>
-            <td class="topic">Bootstrap &amp; Deploy</td>
-            <td>Test a responsive college event webpage across browsers and screen sizes, resolve compatibility issues, and optimize images, CSS, and media.</td>
-            <td><a class="open-link" href="./Experiment-21/index.html">Open</a></td>
+            <td class="col-pno">Practical 21</td>
+            <td class="col-lab">Lab 41-44</td>
+            <td class="col-co"><span class="co-badge">CO6</span></td>
+            <td>A responsive college event webpage contains multiple images, CSS files, and media resources. Test the webpage on different browsers and screen sizes, identify compatibility issues, and optimize its images, CSS, and media resources to improve loading performance.</td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-21/index.html">Open</a></td>
           </tr>
           <tr>
-            <td class="exp-num">22</td>
-            <td class="topic">Bootstrap &amp; Deploy</td>
-            <td>Deploy a tested and optimized static website on GitHub Pages by creating and configuring a public repository and uploading website files.</td>
-            <td><a class="open-link" href="./Experiment-22/index.html">Open</a></td>
+            <td class="col-pno">Practical 22</td>
+            <td class="col-lab">Lab 45-48</td>
+            <td class="col-co"><span class="co-badge">CO6</span></td>
+            <td>Deploy a tested and optimized static website on GitHub Pages. Create and configure the repository, upload the required website files.</td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-22/index.html">Open</a></td>
           </tr>
           <tr>
-            <td class="exp-num">23</td>
-            <td class="topic">Bootstrap &amp; Deploy</td>
-            <td>Perform post-deployment website maintenance by updating content, fixing broken links, re-validating HTML5/CSS3, and verifying accessibility.</td>
-            <td><a class="open-link" href="./Experiment-23/index.html">Open</a></td>
+            <td class="col-pno">Practical 23</td>
+            <td class="col-lab">Lab 49-52</td>
+            <td class="col-co"><span class="co-badge">CO6</span></td>
+            <td>Perform maintenance of the deployed website by updating webpage content, checking and correcting broken links, validating HTML and CSS, and verifying accessibility and responsive behavior across different screen sizes.</td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-23/index.html">Open</a></td>
           </tr>
           <tr>
-            <td class="exp-num">24</td>
-            <td class="topic">Bootstrap &amp; Deploy</td>
-            <td>Develop and deploy a complete responsive website ('Chitkara CSE Innovation &amp; Event Hub') integrating HTML5, CSS3, Bootstrap 5, and GitHub Pages.</td>
-            <td><a class="open-link" href="./Experiment-24/index.html">Open</a></td>
+            <td class="col-pno">Practical 24</td>
+            <td class="col-lab">Lab 53-60</td>
+            <td class="col-co"><span class="co-badge">CO1 - CO6</span></td>
+            <td>Develop and deploy a complete responsive website integrating HTML5, CSS3, Bootstrap, testing, optimization, and deployment techniques as a mini project.</td>
+            <td class="col-link"><a class="practical-link" href="./Experiment-24/index.html">Open</a></td>
           </tr>
         </tbody>
       </table>
-    </div>
+    </section>
 
-    <footer>
-      &copy; 2026 Priyansh (2610990827) &mdash; Department of CSE, Chitkara University, Rajpura, Punjab
+    <!-- Footer -->
+    <footer class="page-footer">
+      Submitted by: <strong>Priyansh Grover</strong> | Roll No: <strong>2610990827</strong> | Group: <strong>G-13</strong> | B.E. CSE (1st Year, 1st Semester)
     </footer>
+
   </div>
+
 </body>
 </html>
