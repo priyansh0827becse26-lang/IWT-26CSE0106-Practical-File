@@ -1,0 +1,5 @@
+Experiment Number & Title : Experiment 11 (Lab No. 21-22 | CO4) - Inline, Internal & External CSS Styling
+Aim / Objective           : Create a webpage and style it using inline, internal, and external CSS, demonstrating selectors, colors, units (px, em, rem, %), typography, and basic text styling.
+Technologies / Tools Used : HTML5, External CSS (styles.css), Internal CSS (<style>), Inline CSS (style attributes), CSS units (px, rem, em), rgb() & hex colors, typography properties
+Source File(s) in Folder  : index.html, styles.css
+Description / Output      : Showcases CSS3 styling precedence and typography: an uppercase inline-styled heading, a teal-bordered internal-CSS card demonstrating Georgia serif, letter-spacing, line-height, and dotted underline, an external styles.css rule styling h2 in teal (1.4rem), and an inline-styled override box.

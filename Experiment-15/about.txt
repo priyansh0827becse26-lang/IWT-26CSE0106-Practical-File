@@ -1,0 +1,5 @@
+Experiment Number & Title : Experiment 15 (Lab No. 29-30 | CO4) - Responsive News Portal (Media Queries)
+Aim / Objective           : Create a responsive news portal webpage that adapts across mobile phones, tablets, and desktops using viewport units (vw, vh), relative units (rem, %), breakpoints, and CSS media queries.
+Technologies / Tools Used : HTML5 (meta viewport), Internal CSS3 (vw/vh padding & gaps, rem typography, @media (max-width: 900px) tablet and @media (max-width: 600px) mobile breakpoints)
+Source File(s) in Folder  : index.html, news_hero.png
+Description / Output      : Displays "THE DAILY TECH CHRONICLE" with a lead article featuring news_hero.png alongside a Trending Headlines sidebar. On desktop (>900px) it renders a 2:1 flex row; at <=900px it stacks into a column and scales heading size; at <=600px it reduces base font size and padding.

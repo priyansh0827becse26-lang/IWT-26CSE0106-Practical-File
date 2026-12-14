@@ -1,0 +1,5 @@
+Experiment Number & Title : Experiment 20 (Lab No. 39-40 | CO6) - Browser DevTools Debugging & W3C Validation
+Aim / Objective           : Identify and fix layout alignment bugs, broken hyperlinks, and HTML5/CSS3 syntax errors using Browser Developer Tools and W3C validation rules.
+Technologies / Tools Used : HTML5, Internal CSS3 (Flexbox header alignment, audit table), Browser Developer Tools, W3C HTML/CSS Validator
+Source File(s) in Folder  : index.html
+Description / Output      : Renders a "Chitkara University - Validated Portal" with a properly flex-aligned navigation bar (including a live W3C HTML Validator link) and a 4-row "Browser DevTools Debugging & W3C Validation Report" table documenting fixed alignment, broken link, CSS parse, and HTML5 tag issues.

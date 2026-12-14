@@ -1,0 +1,5 @@
+Experiment Number & Title : Experiment 10 (Lab No. 19-20 | CO3) - WCAG Accessible Student Portal Webpage
+Aim / Objective           : Improve the college/student webpage by implementing semantic HTML elements, meaningful labels, alternative text for images, accessible form controls, keyboard-friendly navigation, and ARIA accessibility features.
+Technologies / Tools Used : HTML5 Accessibility & WAI-ARIA (role="banner", role="main", aria-label, aria-labelledby, aria-describedby, aria-required, accesskey, skip-link, fieldset/legend), CSS3 (:focus outline)
+Source File(s) in Folder  : index.html, logo.png
+Description / Output      : Renders an accessible student portal with a "Skip directly to main content" link, university emblem with descriptive alt text, keyboard shortcut nav links (Alt+C, Alt+S), high-contrast focus outlines, and a fieldset-grouped Assistance Request form with ARIA-linked descriptions and required fields.

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f766e">
   <title>Practical 16 (Lab No. 31-32 | CO4) - IWT 26CSE0106</title>
   <style>
@@ -20,8 +21,8 @@
     }
     table { width: 100%; border-collapse: collapse; margin-top: 14px; background: #fff; }
     th, td { border: 1px solid #cbd5e1; padding: 9px 12px; text-align: left; }
-    tr:nth-child(even) { background-color: #f1f5f9; }
-    tr:hover, tr:focus { background-color: #d1fae5; outline: 2px solid #0d9488; }
+    tbody tr:nth-child(even) { background-color: #f1f5f9; }
+    tbody tr:hover, tbody tr:focus { background-color: #d1fae5; outline: 2px solid #0d9488; }
   </style>
 </head>
 <body>
@@ -45,11 +46,15 @@
   <h1>University Circulars &amp; Announcements</h1>
   <p class="lead">Pseudo-elements allow developers to style specific parts of an element and inject decorative badges via ::before and ::after without altering HTML markup.</p>
   <table>
-    <tr><th>Notice Title</th><th>Category</th></tr>
-    <tr tabindex="0"><td class="badge-new">End-Term IWT Practical File Submission</td><td>Academics</td></tr>
-    <tr tabindex="0"><td>Annual Coding Hackathon Registration</td><td>Events</td></tr>
-    <tr tabindex="0"><td class="badge-new">Updated Lab Schedule for CSE Batch 2026</td><td>Timetable</td></tr>
-    <tr tabindex="0"><td>Library Digital Portal Maintenance</td><td>Notice</td></tr>
+    <thead>
+      <tr><th>Notice Title</th><th>Category</th></tr>
+    </thead>
+    <tbody>
+      <tr tabindex="0"><td class="badge-new">End-Term IWT Practical File Submission</td><td>Academics</td></tr>
+      <tr tabindex="0"><td>Annual Coding Hackathon Registration</td><td>Events</td></tr>
+      <tr tabindex="0"><td class="badge-new">Updated Lab Schedule for CSE Batch 2026</td><td>Timetable</td></tr>
+      <tr tabindex="0"><td>Library Digital Portal Maintenance</td><td>Notice</td></tr>
+    </tbody>
   </table>
 </body>
 </html>

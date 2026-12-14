@@ -1,0 +1,5 @@
+Experiment Number & Title : Experiment 01 (Lab No. 1-2 | CO1) - Client-Server Architecture & HTTP Inspection
+Aim / Objective           : Explain Client-Server Architecture and observe HTTP Requests and Responses using Browser Developer Tools.
+Technologies / Tools Used : HTML5, Internal CSS3 (Flexbox banner, styled tables, dark monospace DevTools panel), Browser Developer Tools (Network Inspector)
+Source File(s) in Folder  : index.html
+Description / Output      : Renders an informational webpage explaining the Client-Server communication model (Client/User-Agent, HTTP Request, Web Server, HTTP Response) in a structured HTML table, paired with a dark-themed DevTools Network Inspector simulation panel showing a GET /index.html HTTP/1.1 200 OK exchange, response headers, and request headers.

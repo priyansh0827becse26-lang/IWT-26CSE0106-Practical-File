@@ -1,0 +1,5 @@
+Experiment Number & Title : Experiment 06 (Lab No. 11-12 | CO2) - Online Student Registration Form
+Aim / Objective           : Create an HTML5 online student registration form using text fields, password fields, radio buttons, checkboxes, dropdown lists, text areas, and buttons.
+Technologies / Tools Used : HTML5 Forms (<form>, <label>, <input type="text|password|radio|checkbox">, <select>/<option>, <textarea>, <button type="submit|reset">), Internal CSS3
+Source File(s) in Folder  : index.html
+Description / Output      : Renders a centered "Chitkara University - Student Registration Portal" form collecting Full Name, University Roll No., Portal Password, Gender (radio buttons), Program/Branch (dropdown), Technical Clubs (checkboxes), and Hostel/Address (textarea), with "Register Student" and "Clear Form" buttons.

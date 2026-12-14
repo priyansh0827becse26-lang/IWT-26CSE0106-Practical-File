@@ -26,39 +26,40 @@
   </div>
   <!-- PRACTICAL_LAB_BANNER_END -->
   <nav class="navbar navbar-expand-lg navbar-dark bg-danger px-4">
-    <a class="navbar-brand fw-bold" href="#">CHITKARA U-PORTAL</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#portalNav">
+    <a class="navbar-brand fw-bold" href="#subjects">CHITKARA U-PORTAL</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#portalNav" aria-controls="portalNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="portalNav">
       <div class="navbar-nav ms-auto">
-        <a class="nav-link active" href="#">Home</a>
-        <a class="nav-link" href="#">Courses</a>
-        <a class="nav-link" href="#">Results</a>
+        <a class="nav-link active" href="#subjects">Home</a>
+        <a class="nav-link" href="#subjects">Courses</a>
+        <a class="nav-link" href="#viva-booking">Viva Booking</a>
       </div>
     </div>
   </nav>
   <div class="container my-4">
+    <h1 class="h4 fw-bold mb-3">Chitkara University Student Portal</h1>
     <div class="row g-4">
-      <div class="col-md-6">
+      <div id="subjects" class="col-md-6">
         <div class="card shadow-sm">
           <div class="card-header bg-dark text-white fw-bold">Enrolled Subjects (26CSE)</div>
           <div class="card-body">
-            <h5 class="card-title">Introduction to Web Technologies</h5>
+            <h2 class="h5 card-title">Introduction to Web Technologies</h2>
             <p class="card-text text-muted">Course Code: 26CSE0106 | Semester: 1st | Status: Active</p>
-            <button class="btn btn-danger btn-sm">Open Lab Manual</button>
-            <button class="btn btn-outline-secondary btn-sm ms-2">View Attendance</button>
+            <button type="button" class="btn btn-danger btn-sm">Open Lab Manual</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm ms-2">View Attendance</button>
           </div>
         </div>
       </div>
-      <div class="col-md-6">
+      <div id="viva-booking" class="col-md-6">
         <div class="card shadow-sm">
           <div class="card-header bg-dark text-white fw-bold">Lab Viva Slot Booking</div>
           <div class="card-body">
-            <form>
+            <form action="#" method="post">
               <div class="mb-2">
                 <label for="viva-roll" class="form-label fw-semibold">Roll Number</label>
-                <input type="text" id="viva-roll" class="form-control form-control-sm" value="2610990101">
+                <input type="text" id="viva-roll" class="form-control form-control-sm" value="2610990827">
               </div>
               <div class="mb-3">
                 <label for="viva-batch" class="form-label fw-semibold">Preferred Lab Batch</label>

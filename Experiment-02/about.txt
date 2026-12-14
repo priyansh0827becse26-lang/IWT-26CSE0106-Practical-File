@@ -1,0 +1,5 @@
+Experiment Number & Title : Experiment 02 (Lab No. 3-4 | CO2) - Basic HTML5 Personal Profile Webpage
+Aim / Objective           : Create a basic HTML5 webpage for a personal profile demonstrating the HTML5 document structure, headings, paragraphs, text formatting, comments, and hyperlinks.
+Technologies / Tools Used : HTML5 (doctype, meta viewport, h1-h4, hr, p, strong, em, mark, b, small, comments, anchor tags with target="_blank" and mailto:), Inline CSS
+Source File(s) in Folder  : index.html
+Description / Output      : Displays a personal portfolio page ("My Portfolio - Priyansh Grover") with B.E. CSE Group G-13 and Roll No. 2610990827 details, an About Me paragraph showcasing semantic and text-formatting tags, an external link to Chitkara University's website, a mailto email link, and an internal "#top" anchor link.

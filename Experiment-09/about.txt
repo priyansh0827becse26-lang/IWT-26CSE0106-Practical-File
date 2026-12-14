@@ -1,0 +1,5 @@
+Experiment Number & Title : Experiment 09 (Lab No. 17-18 | CO3) - UI/UX Student Portal Webpage
+Aim / Objective           : Create a college/student portal webpage with a well-organized navigation menu, clearly structured content sections, buttons, forms, and feedback messages applying basic UI/UX principles.
+Technologies / Tools Used : HTML5, Internal CSS3 (Flexbox topbar & two-card layout, box-sizing: border-box, status alert banner, styled buttons and form inputs)
+Source File(s) in Folder  : index.html
+Description / Output      : Displays the "CHITKARA STUDENT PORTAL (2026)" with a top navigation bar (Dashboard, Attendance, Testpad Labs, Helpdesk) and two side-by-side cards: an Academic Summary card with a green success alert and Download Admit Card button, and a Quick Mentor Query Form card.

@@ -1,0 +1,5 @@
+Experiment Number & Title : Experiment 17 (Lab No. 33-34 | CO4) - CSS Transforms, Transitions & Keyframe Animations
+Aim / Objective           : Develop a website by applying CSS transforms (scale, rotate, translate), transitions, and @keyframes animations to images, buttons, cards, and interface elements.
+Technologies / Tools Used : HTML5, Internal CSS3 (@keyframes pulseBadge, transform: translateY/scale/rotate, transition, box-shadow, Flexbox showcase)
+Source File(s) in Folder  : index.html, product_laptop.png, campus_hero.png
+Description / Output      : Displays a dark-themed "Interactive CSS3 Transforms & Transitions" showcase with a continuously pulsing @keyframes badge and two interactive cards ("2D Scale & Rotate" and "Smooth Button Hover") that lift, scale, and rotate their images on hover.

@@ -1,0 +1,5 @@
+Experiment Number & Title : Experiment 08 (Lab No. 15-16 | CO2) - SEO-Structured College Course Webpage
+Aim / Objective           : Prepare an online college course webpage using suitable meta tags, favicon, page title, semantic elements, headings, and basic SEO practices.
+Technologies / Tools Used : HTML5 SEO Metadata (<meta name="description|keywords|author|robots|viewport">, <link rel="icon">), Semantic HTML5 (<header>, <main>, <article>, <footer>), Inline CSS
+Source File(s) in Folder  : index.html, logo.png
+Description / Output      : Renders an SEO-optimized course webpage for "Introduction to Web Technologies (26CSE0106)" with a PNG favicon (logo.png), structured heading hierarchy (h1 -> h2 -> h3), descriptive meta tags for search engines, and a bulleted list of Key Learning Outcomes.

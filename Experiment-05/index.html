@@ -2,15 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f766e">
   <title>Practical 05 (Lab No. 9-10 | CO2) - IWT 26CSE0106</title>
   <style>
     body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 22px; background: #f8fafc; color: #0f172a; }
     .container { max-width: 920px; margin: auto; background: #fff; padding: 20px; border: 1px solid #cbd5e1; }
     figure { margin: 0 0 16px 0; text-align: center; }
+    figure img { max-width: 100%; height: auto; }
     figcaption { font-size: 13px; color: #475569; margin-top: 6px; }
-    .media-grid { display: flex; gap: 20px; align-items: flex-start; }
-    .media-box { flex: 1; background: #f1f5f9; padding: 14px; border-radius: 10px; }
+    .media-grid { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+    .media-box { flex: 1 1 280px; background: #f1f5f9; padding: 14px; border-radius: 10px; }
+    .media-box h2 { font-size: 1.15rem; margin-top: 0; }
+    .media-box video { width: 100%; height: auto; border-radius: 6px; }
   </style>
 </head>
 <body>
@@ -39,16 +43,16 @@
     </figure>
     <div class="media-grid">
       <div class="media-box">
-        <h3>Official Event Theme Audio</h3>
+        <h2>Official Event Theme Audio</h2>
         <p>Listen to the TechFest 2026 opening anthem:</p>
-        <audio controls preload="metadata" style="width:100%;">
+        <audio controls preload="none" style="width:100%;">
           <source src="techfest_anthem.mp3" type="audio/mpeg">
           Your browser does not support the HTML5 audio element.
         </audio>
       </div>
       <div class="media-box">
-        <h3>Event Promo Video Teaser</h3>
-        <video controls width="100%" height="180" poster="video_poster.png" preload="none">
+        <h2>Event Promo Video Teaser</h2>
+        <video controls width="400" height="225" poster="video_poster.png" preload="none">
           <source src="techfest_teaser.mp4" type="video/mp4">
           Your browser does not support the HTML5 video tag.
         </video>

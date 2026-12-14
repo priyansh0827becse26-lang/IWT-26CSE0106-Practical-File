@@ -1,0 +1,5 @@
+Experiment Number & Title : Experiment 16 (Lab No. 31-32 | CO4) - CSS Pseudo-Classes & Pseudo-Elements
+Aim / Objective           : Develop any webpage with pseudo-classes and pseudo-elements. Use pseudo-elements ::before and ::after to insert decorative or functional content without modifying HTML.
+Technologies / Tools Used : HTML5, Internal CSS3 (::before, ::after, ::first-letter, :nth-child(even), :hover, :focus, tabindex="0" for keyboard row focus)
+Source File(s) in Folder  : index.html
+Description / Output      : Renders a "University Circulars & Announcements" page where CSS injects a gold star before h1, "[CSS3 Demo]" after h1, a drop-cap first letter on the intro paragraph, red "NEW" badges on marked rows, zebra striping via :nth-child(even), and green highlight/outline on hover or focus.

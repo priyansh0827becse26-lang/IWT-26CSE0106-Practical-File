@@ -1,0 +1,5 @@
+Experiment Number & Title : Experiment 12 (Lab No. 23-24 | CO4) - CSS Selectors, Specificity & Inheritance
+Aim / Objective           : Create a student profile webpage demonstrating element, class, ID, attribute, and combined selectors along with CSS specificity and inheritance.
+Technologies / Tools Used : HTML5, Internal CSS3 (element, .class, #id, a[target="_blank"] attribute, child .profile-card > h3, and descendant .profile-card ul li selectors), CSS Specificity & Inheritance
+Source File(s) in Folder  : index.html
+Description / Output      : Renders a "Student Academic Profile - CSE Batch 2026" page with a dark #student-banner ID header and a skills card illustrating how body font/color inheritance, class specificity (0,1,0 > 0,0,1), ID specificity (1,0,0), and attribute selectors style links and list items.

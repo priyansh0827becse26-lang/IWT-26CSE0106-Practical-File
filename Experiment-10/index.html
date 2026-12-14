@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f766e">
   <title>Practical 10 (Lab No. 19-20 | CO3) - IWT 26CSE0106</title>
   <style>
@@ -13,7 +14,7 @@
     main { max-width: 900px; margin: 20px auto; padding: 0 20px; }
     fieldset { border: 2px solid #374151; padding: 16px; border-radius: 10px; margin-top: 14px; }
     legend { font-weight: bold; padding: 0 8px; }
-    input { padding: 7px; border: 1px solid #374151; width: 260px; }
+    input { padding: 7px; border: 1px solid #374151; width: 260px; max-width: 100%; box-sizing: border-box; }
     button { background: #0f766e; color: #fff; border: none; padding: 9px 18px; font-weight: bold; cursor: pointer; }
   </style>
 </head>
@@ -57,8 +58,8 @@
         <p id="form-help">All fields marked with an asterisk (*) are required for screen-reader verification.</p>
         <fieldset>
           <legend>Student Identification Details</legend>
-          <p><label for="acc-name">Student Full Name *:</label><br><input type="text" id="acc-name" name="acc-name" value="Aarav Sharma" required aria-required="true"></p>
-          <p><label for="acc-id">University Roll Number *:</label><br><input type="text" id="acc-id" name="acc-id" value="2610990101" required aria-required="true"></p>
+          <p><label for="acc-name">Student Full Name *:</label><br><input type="text" id="acc-name" name="acc-name" value="Priyansh Grover" required aria-required="true"></p>
+          <p><label for="acc-id">University Roll Number *:</label><br><input type="text" id="acc-id" name="acc-id" value="2610990827" required aria-required="true"></p>
           <button type="submit">Submit Accessible Request</button>
         </fieldset>
       </form>

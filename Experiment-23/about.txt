@@ -1,0 +1,5 @@
+Experiment Number & Title : Experiment 23 (Lab No. 49-52 | CO6) - Post-Deployment Website Maintenance & Audit
+Aim / Objective           : Perform maintenance of the deployed website by updating webpage content, checking and correcting broken links, validating HTML and CSS, and verifying accessibility and responsive behavior across different screen sizes.
+Technologies / Tools Used : HTML5, Internal CSS3, W3C Nu Html Checker, WCAG 2.1 AA contrast & viewport testing, GitHub Pages maintenance workflow
+Source File(s) in Folder  : index.html
+Description / Output      : Displays a "Production Maintenance Log (Release v1.1 - November 2026)" panel with a 4-row verification table covering Content Update (live), Broken Link Audit (0 broken links), HTML5 & CSS3 Validation (0 errors/warnings), and Accessibility & Mobile Test (Lighthouse Score: 98/100).

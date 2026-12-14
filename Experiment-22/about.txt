@@ -1,0 +1,5 @@
+Experiment Number & Title : Experiment 22 (Lab No. 45-48 | CO6) - GitHub Pages Static Website Deployment
+Aim / Objective           : Deploy a tested and optimized static website on GitHub Pages by creating and configuring a public repository and uploading the required website files.
+Technologies / Tools Used : HTML5, Internal CSS3, Git CLI workflow (git init, add, commit, branch, remote, push), GitHub Pages (HTTPS static hosting)
+Source File(s) in Folder  : index.html
+Description / Output      : Renders a GitHub-style deployment card showing the repository status ("GitHub Pages Active (HTTPS)"), the live deployed URL, and a dark code block detailing the exact Git commands and GitHub Pages branch configuration used to publish the static site.

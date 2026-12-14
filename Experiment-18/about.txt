@@ -1,0 +1,5 @@
+Experiment Number & Title : Experiment 18 (Lab No. 35-36 | CO5) - Bootstrap 5 Grid System & Utility Classes
+Aim / Objective           : Develop a responsive Web Page Layout using the Bootstrap 5 12-column Grid System (container, row, col-md-*) and Utility Classes (spacing, colors, borders, typography).
+Technologies / Tools Used : HTML5, Bootstrap 5.3.3 (CDN CSS: .container, .row, .col-md-8, .col-md-4, g-3, p-3, mb-*, bg-*, text-*, border, rounded, shadow-sm), Internal CSS
+Source File(s) in Folder  : index.html
+Description / Output      : Renders a "Bootstrap 5 Responsive 12-Column Grid Layout" inside a shadowed container: a dark centered header, an 8+4 column row (Main Content Area + Sidebar Panel), and a 3-column equal-width row (col-md-4 x 3) in green, red, and gray that stacks on mobile viewports.

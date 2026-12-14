@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f766e">
   <title>Practical 12 (Lab No. 23-24 | CO4) - IWT 26CSE0106</title>
   <style>
@@ -16,7 +17,7 @@
     /* Attribute selector */
     a[target="_blank"] { color: #0f766e; font-weight: bold; text-decoration: none; }
     /* Combined descendant & child selectors */
-    .profile-card > h3 { border-bottom: 2px solid #cbd5e1; padding-bottom: 4px; }
+    .profile-card > h2 { font-size: 1.15rem; border-bottom: 2px solid #cbd5e1; padding-bottom: 4px; }
     .profile-card ul li { margin-bottom: 5px; }
   </style>
 </head>
@@ -43,7 +44,7 @@
     <p class="highlight-role" style="color:#2dd4bf;">B.E. Computer Science &amp; Engineering | Chitkara University</p>
   </div>
   <div class="profile-card" style="background:#fff; padding:18px; margin-top:16px; border:1px solid #cbd5e1;">
-    <h3>Academic &amp; Technical Skills (Combined &amp; Inherited Styles)</h3>
+    <h2>Academic &amp; Technical Skills (Combined &amp; Inherited Styles)</h2>
     <p class="highlight-role">Class selector overrides element selector specificity (0,1,0 &gt; 0,0,1).</p>
     <ul>
       <li>Programming Languages: C, HTML5, CSS3, JavaScript</li>

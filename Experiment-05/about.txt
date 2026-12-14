@@ -1,0 +1,5 @@
+Experiment Number & Title : Experiment 05 (Lab No. 9-10 | CO2) - College Event Multimedia Webpage
+Aim / Objective           : Create a college event webpage incorporating images, audio, and video using appropriate HTML5 elements and attributes.
+Technologies / Tools Used : HTML5 Multimedia (<figure>, <figcaption>, <img>, <audio controls preload="none">, <video controls poster preload="none">, <source>), Internal CSS3 (responsive Flexbox media grid)
+Source File(s) in Folder  : index.html, event_banner.png, video_poster.png
+Description / Output      : Displays the "Chitkara University TechFest 2026" event page featuring a captioned hero banner image (event_banner.png) and a two-column media grid with an HTML5 <audio> player and an HTML5 <video> player with poster image (video_poster.png).

@@ -2,15 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0f766e">
   <title>Practical 09 (Lab No. 17-18 | CO3) - IWT 26CSE0106</title>
   <style>
     * { box-sizing: border-box; }
     body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background: #f1f5f9; color: #1e293b; }
-    .topbar { background: #1e293b; color: #fff; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar { background: #1e293b; color: #fff; padding: 14px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .topbar h1 { margin: 0; font-size: 16px; }
     .topbar a { color: #e2e8f0; text-decoration: none; margin-left: 18px; font-size: 14px; }
-    .wrap { max-width: 980px; margin: 22px auto; display: flex; gap: 20px; }
-    .card { background: #fff; padding: 18px; border-radius: 12px; border: 1px solid #cbd5e1; flex: 1; }
+    .wrap { max-width: 980px; margin: 22px auto; padding: 0 16px; display: flex; flex-wrap: wrap; gap: 20px; }
+    .card { background: #fff; padding: 18px; border-radius: 12px; border: 1px solid #cbd5e1; flex: 1 1 300px; }
+    .card h2 { font-size: 1.15rem; margin-top: 0; }
     .alert-success { background: #dcfce7; border-left: 4px solid #16a34a; color: #166534; padding: 10px 14px; margin-bottom: 14px; font-size: 14px; }
     .btn-success { background: #0f766e; color: #fff; border: none; padding: 9px 16px; border-radius: 5px; cursor: pointer; font-weight: bold; }
     input, select { width: 100%; padding: 8px; margin: 6px 0 12px 0; border: 1px solid #94a3b8; border-radius: 4px; }
@@ -35,25 +38,25 @@
   </div>
   <!-- PRACTICAL_LAB_BANNER_END -->
   <div class="topbar">
-    <strong>CHITKARA STUDENT PORTAL (2026)</strong>
-    <nav>
-      <a href="#">Dashboard</a>
-      <a href="#">Attendance (92%)</a>
-      <a href="#">Testpad Labs</a>
-      <a href="#">Helpdesk</a>
+    <h1>CHITKARA STUDENT PORTAL (2026)</h1>
+    <nav aria-label="Portal Navigation">
+      <a href="#academic-summary">Dashboard</a>
+      <a href="#academic-summary">Attendance (92%)</a>
+      <a href="#mentor-query">Testpad Labs</a>
+      <a href="#mentor-query">Helpdesk</a>
     </nav>
   </div>
   <div class="wrap">
-    <div class="card">
-      <h3>Academic Summary</h3>
+    <div id="academic-summary" class="card">
+      <h2>Academic Summary</h2>
       <div class="alert-success">Status: All CAT &amp; IWT Practical assignments are up to date.</div>
       <p><strong>Program:</strong> B.E. Computer Science &amp; Engineering (1st Sem)</p>
       <p><strong>Current Course:</strong> Introduction to Web Technologies (26CSE0106)</p>
-      <button class="btn-success">Download Admit Card</button>
+      <button type="button" class="btn-success">Download Admit Card</button>
     </div>
-    <div class="card">
-      <h3>Quick Mentor Query Form</h3>
-      <form>
+    <div id="mentor-query" class="card">
+      <h2>Quick Mentor Query Form</h2>
+      <form action="#" method="post">
         <label for="sub-select">Select Subject:</label>
         <select id="sub-select"><option>26CSE0106 - Web Technologies</option><option>26CSE0105 - C Programming</option></select>
         <label for="query-desc">Query Description:</label>

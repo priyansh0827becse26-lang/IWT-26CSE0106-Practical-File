@@ -1,0 +1,5 @@
+Experiment Number & Title : Experiment 13 (Lab No. 25-26 | CO4) - CSS Box Model Product Card Layout
+Aim / Objective           : Design a product/service card layout using margins, padding, borders, backgrounds, width, height, and the CSS box-sizing property.
+Technologies / Tools Used : HTML5, Internal CSS3 (box-sizing: border-box, Flexbox .cards-row, fixed-width 320px cards with padding, margin, border, border-radius, box-shadow)
+Source File(s) in Folder  : index.html, product_laptop.png, campus_hero.png
+Description / Output      : Displays two side-by-side product/service cards ("ProBook X15 Developer Edition" at Rs. 68,999 and "Student Cloud Hosting Pack" at Rs. 1,499/yr) with product images, pricing, and action buttons, demonstrating how box-sizing: border-box keeps rendered card width at 320px.
