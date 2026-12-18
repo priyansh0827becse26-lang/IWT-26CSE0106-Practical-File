@@ -33,19 +33,3 @@
 | 22 | Deploy a tested and optimized static website on GitHub Pages by creating and configuring a public repository and uploading the required website files. | [Experiment-22](./Experiment-22/index.html) |
 | 23 | Perform post-deployment website maintenance by updating webpage content, fixing broken links, re-validating HTML5/CSS3, and verifying accessibility and responsiveness across screen sizes. | [Experiment-23](./Experiment-23/index.html) |
 | 24 | Develop and deploy a complete responsive website ('Chitkara CSE Innovation & Event Hub') integrating semantic HTML5, custom CSS3, Bootstrap 5, accessibility, performance optimization, and GitHub Pages deployment as a mini project. | [Experiment-24](./Experiment-24/index.html) |
-
-## Live Deployment & Output Screenshots
-
-Verified live GitHub Pages deployment at [https://priyansh0827becse26-lang.github.io/IWT-26CSE0106-Practical-File/](https://priyansh0827becse26-lang.github.io/IWT-26CSE0106-Practical-File/)
-
-### Figure 1: GitHub Pages Live Deployment — Main Lab Index (`https://priyansh0827becse26-lang.github.io/IWT-26CSE0106-Practical-File/`)
-![GitHub Pages Live Deployment — Main Lab Index](./screenshot/practical24/01_home_index.png)
-
-### Figure 2: Practical 01 Live Output — Client-Server Architecture & HTTP Request/Response Lab
-![Practical 01 Live Output — Client-Server Architecture & HTTP Request/Response Lab](./screenshot/practical24/04_experiment01_desktop.png)
-
-### Figure 3: Practical 24 Capstone Live Output — Chitkara CSE Student Innovation Hub (Desktop View)
-![Practical 24 Capstone Live Output — Chitkara CSE Student Innovation Hub (Desktop View)](./screenshot/practical24/02_experiment24_desktop.png)
-
-### Figure 4: Practical 24 Capstone Live Output — Chitkara CSE Student Innovation Hub (Responsive Mobile View)
-![Practical 24 Capstone Live Output — Chitkara CSE Student Innovation Hub (Responsive Mobile View)](./screenshot/practical24/03_experiment24_mobile.png)
